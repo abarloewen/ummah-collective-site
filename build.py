@@ -492,11 +492,14 @@ SVC_GUIDES={
  'shariah-audit':['shariah-compliance-audit-digital-business','halal-certification-marketing','shariah-compliant-software-development'],
  'branding':['halal-marketing-agency-what-to-look-for','positioning-before-pixels','halal-business-website-design'],
 }
+def glink(href,text):  # compact text link row (approved by Attila 3 Dec 2026)
+    return (f'<a href="{href}" style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid rgba(255,255,255,.12);color:inherit;text-decoration:none;font-size:17px;line-height:1.4">'
+            f'<span>{text}</span><span style="color:#2fd39a">&rarr;</span></a>')
 def svc_guides(slug):
     rows=[(s,_atitle(s)) for s in SVC_GUIDES.get(slug,[]) if _atitle(s)]
     if not rows: return ''
-    r="".join(f'<a class="idx-row" href="article-{s}.html"><span class="no">{i:02d}</span><span class="ti">{t}</span><span class="go">&rarr;</span></a>' for i,(s,t) in enumerate(rows,1))
-    return '<section style="padding-top:0"><div class="wrap"><div class="sh"><h2 class="reveal">Guides</h2><div class="eyebrow reveal"><span class="t"></span><span class="mono">From our insights</span></div></div><div class="idx reveal">'+r+'</div></div></section>'
+    r="".join(glink(f'article-{s}.html',t) for s,t in rows)
+    return '<section style="padding-top:0"><div class="wrap"><div class="sh"><h2 class="reveal">Guides</h2><div class="eyebrow reveal"><span class="t"></span><span class="mono">From our insights</span></div></div><div class="reveal" style="max-width:760px">'+r+'</div></div></section>'
 
 def service_page(slug,num,title,eyebrow,intro,deliver,outcomes,tools,imgid):
     crumb='<a href="index.html">Home</a> / <a href="services.html">Services</a> / '+title
@@ -2485,9 +2488,8 @@ def pillar_box(slug,cat):
     if ps==slug: ps=PILLAR_ALT.get(slug,ps)
     pt=_atitle(ps)
     if not pt or ps==slug: return ''
-    return ('<div class="idx reveal" style="margin-top:40px"><div class="eyebrow" style="margin-bottom:8px"><span class="t"></span><span class="mono">Start here</span></div>'
-      f'<a class="idx-row" href="article-{ps}.html"><span class="no">01</span><span class="ti">{pt}</span><span class="go">&rarr;</span></a>'
-      f'<a class="idx-row" href="service-{svc}.html"><span class="no">02</span><span class="ti">{svct}</span><span class="go">&rarr;</span></a></div>')
+    return ('<div class="reveal" style="margin-top:40px"><div class="eyebrow" style="margin-bottom:8px"><span class="t"></span><span class="mono">Start here</span></div>'
+      +glink(f'article-{ps}.html',pt)+glink(f'service-{svc}.html',svct)+'</div>')
 
 def article_page(slug,cat,date,title,lede,imgid,blocks):
     crumb='<a href="index.html">Home</a> / <a href="insights.html">Insights</a> / '+cat
@@ -2518,7 +2520,7 @@ def home():
     tiles="".join(_tile(s,n,c,y,b,im) for s,n,c,y,b,sc,url,im in feat)
     faq=[("How fast can you ship?","Most builds go from brief to live in weeks, not quarters, using fixed-scope sprints and AI-assisted delivery."),("Do you work outside Malaysia?","Yes. We work across Southeast Asia, Europe (DACH) and the Gulf, in six languages: EN, DE, MS, AR, TR and ZH."),("Can you work white-label?","Yes: direct, white-label behind your agency, or referral partnership."),("What does it cost?","Web from ~&euro;4,800; AI agents and systems scoped per project. Book a call for a fixed quote.")]
     faqs="".join(f'<details class="reveal"><summary>{q}<span class="pl">+</span></summary><p>{a}</p></details>' for q,a in faq)
-    guides="".join(f'<a class="idx-row" href="article-{s}.html"><span class="no">{i:02d}</span><span class="ti">{_atitle(s)}</span><span class="go">&rarr;</span></a>' for i,s in enumerate(['choose-ai-automation-agency-malaysia','website-design-cost-malaysia','seo-services-malaysia-what-you-pay-for'],1))
+    guides="".join(glink(f'article-{s}.html',_atitle(s)) for s in ['choose-ai-automation-agency-malaysia','website-design-cost-malaysia','seo-services-malaysia-what-you-pay-for'])
     body=f'''
 <header class="hero"><div class="wrap">
   <div class="hero-solo">
@@ -2580,7 +2582,7 @@ def home():
 </div></div></section>
 
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2 class="reveal">Questions, answered</h2><div class="eyebrow reveal"><span class="t"></span><span class="mono">(04) &mdash; FAQ</span></div></div><div class="faq">{faqs}</div></div></section>
-<section style="padding-top:0"><div class="wrap"><div class="sh"><h2 class="reveal">Buyer guides</h2><div class="eyebrow reveal"><span class="t"></span><span class="mono">Before you hire anyone</span></div></div><div class="idx reveal">{guides}</div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sh"><h2 class="reveal">Buyer guides</h2><div class="eyebrow reveal"><span class="t"></span><span class="mono">Before you hire anyone</span></div></div><div class="reveal" style="max-width:760px">{guides}</div></div></section>
 '''+cta()
     return page("index.html","Ummah Collective — Applied-AI Studio: AI Agents, Web & CRM","Applied-AI studio in Kuala Lumpur: AI agents, business automation, premium websites and custom CRM for modern and halal-economy businesses.",body,aurora="default")
 
