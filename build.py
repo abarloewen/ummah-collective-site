@@ -480,24 +480,6 @@ SVC_TILES={
  'automation':[("One","Source of truth across your tools"),("Zero","Copy-paste between systems"),("Logged","Every step is auditable"),("Hours","Handed back to your team each week")],
 }
 
-# 2026-12-02: each money page links down to the guides that rank for its buyer searches.
-SVC_GUIDES={
- 'ai-agents':['choose-ai-automation-agency-malaysia','ai-agency-malaysia-pricing','what-an-ai-agent-costs','ai-customer-service-malaysia'],
- 'automation':['choose-ai-automation-agency-malaysia','marketing-automation-malaysia','whatsapp-automation-malaysia','ai-solutions-for-smes-malaysia'],
- 'web-design':['website-design-cost-malaysia','ecommerce-website-cost-malaysia','shopify-vs-woocommerce-malaysia','website-relaunch-checklist'],
- 'seo-content':['seo-services-malaysia-what-you-pay-for','local-seo-malaysia','google-business-profile-kuala-lumpur','get-cited-by-chatgpt'],
- 'lead-generation':['lead-generation-malaysia-b2b','whatsapp-marketing-malaysia','trade-show-lead-follow-up-system','speed-to-lead-response-time'],
- 'app-development':['mobile-app-development-cost-malaysia','shariah-compliant-software-development','custom-crm-development-malaysia'],
- 'social-media-automation':['social-media-automation-what-to-automate','marketing-automation-malaysia','whatsapp-marketing-malaysia'],
- 'shariah-audit':['shariah-compliance-audit-digital-business','halal-certification-marketing','shariah-compliant-software-development'],
- 'branding':['halal-marketing-agency-what-to-look-for','positioning-before-pixels','halal-business-website-design'],
-}
-def svc_guides(slug):
-    rows=[(s,_atitle(s)) for s in SVC_GUIDES.get(slug,[]) if _atitle(s)]
-    if not rows: return ''
-    r="".join(f'<a class="idx-row" href="article-{s}.html"><span class="no">{i:02d}</span><span class="ti">{t}</span><span class="go">&rarr;</span></a>' for i,(s,t) in enumerate(rows,1))
-    return '<section style="padding-top:0"><div class="wrap"><div class="sh"><h2 class="reveal">Guides</h2><div class="eyebrow reveal"><span class="t"></span><span class="mono">From our insights</span></div></div><div class="idx reveal">'+r+'</div></div></section>'
-
 def service_page(slug,num,title,eyebrow,intro,deliver,outcomes,tools,imgid):
     crumb='<a href="index.html">Home</a> / <a href="services.html">Services</a> / '+title
     if slug=='ai-agents':
@@ -630,13 +612,11 @@ def service_page(slug,num,title,eyebrow,intro,deliver,outcomes,tools,imgid):
 {ladder()}
 {fqsec}
 {risk_row()}
-{svc_guides(slug)}
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2 class="reveal">Related services</h2><div class="eyebrow reveal"><span class="t"></span><span class="mono">One roof</span></div></div><div class="idx reveal">{rels}</div></div></section>
 '''+cta()
     _SEOT={'ai-agents':'AI Automation Agency — Done-for-You AI Agents & WhatsApp AI','web-design':'Web Design Agency Kuala Lumpur — Premium Multilingual Websites','lead-generation':'Lead Generation & Growth for Halal-Certified Brands','automation':'Business Process Automation — Cut Overhead, Keep Output','custom-crm':'Custom CRM Development Malaysia — Systems You Own','app-development':'App & Software Development — Shariah-Compliant by Design'}
     _SEOD={'ai-agents':'Done-for-you AI agents and WhatsApp automation that sell and support 24/7. An applied-AI automation agency serving Malaysia, Europe, the Gulf and the US.','web-design':'Premium web design from Kuala Lumpur: conversion-focused, multilingual (EN/BM/DE/AR) websites for modern and halal businesses. European standards, local fluency.','lead-generation':'Outbound, paid and CRO in one engine — including growth marketing for halal-certified brands entering Malaysia, Europe and the US.','custom-crm':'Custom CRM development in Malaysia: your workflow, WhatsApp-native, and you own the system. From audit to daily-driver.','app-development':'Custom apps, APIs and payment systems — including shariah-compliant software development for islamic fintech and halal-economy startups.'}
     sld=_ld({"@context":"https://schema.org","@type":"Service","name":_plain(title),"description":_plain(intro),"serviceType":_plain(title),"provider":{"@id":SITE+"/#org"},"areaServed":["MY","DE","AE","SA","SG"],"url":SITE+"/service-"+slug+".html","inLanguage":"en"})
-    if slug in ('ai-agents','shariah-audit'): sld+=faq_ld(_fq)  # 2026-12-02: the visible FAQ, as FAQPage
     return page(f"service-{slug}.html",_SEOT.get(slug,title)+" — Ummah Collective",_SEOD.get(slug,_meta_desc(intro)),body,aurora="services",ld=sld)
 
 # ---------------- PROJECTS ----------------
@@ -1830,7 +1810,7 @@ def project_page(s,n,c,y,b,scope,url,im):
 # Default for an article not listed here: all LOC_LANGS. New articles: ["ms"], plus "de"/"ar" when the topic targets DACH/Gulf.
 ARTICLE_LANGS={"whatsapp-marketing-malaysia":["ms","ar"],"marketing-automation-malaysia":["ms", "ar"],"whatsapp-business-api-malaysia":["ms", "ar"],"ai-agent-for-small-business":["ms", "ar", "de"],"website-design-cost-malaysia":["ms", "ar"],"local-seo-malaysia":["ms", "ar"],"ai-tools-for-small-business-malaysia":["ms", "ar"],"crm-for-sme-malaysia":["ms", "ar"],"ai-customer-service-malaysia":["ms", "ar"],"ai-chatbot-for-clinics-malaysia":["ms", "ar"],"crm-for-umrah-travel-agency":["ms", "ar"],"whatsapp-ordering-system-restaurant":["ms", "ar"],"property-agent-whatsapp-automation":["ms", "ar"],"website-for-islamic-school":["ms", "ar"],"shopify-vs-woocommerce-malaysia":["ms", "ar"],"ai-call-center-malaysia":["ms", "ar"],"lead-generation-malaysia-b2b":["ms", "ar"],"ecommerce-website-cost-malaysia":["ms", "ar"]}
 # Last substantive update per article (refresh runs). Feeds dateModified and the sitemap <lastmod>.
-ARTICLE_UPDATED={"website-design-cost-malaysia":"2026-12-02","choose-ai-automation-agency-malaysia":"2026-11-09"}
+ARTICLE_UPDATED={"choose-ai-automation-agency-malaysia":"2026-11-09"}
 
 ARTICLES=[
   ("ecommerce-website-cost-malaysia","Web Design","2026-12-02","Ecommerce website cost in Malaysia: what you actually pay for","Ecommerce website cost in Malaysia depends on catalogue, payments, shipping and integrations. What moves the price and what it costs to run each year.","1557838923-2985c318be48",
@@ -1997,16 +1977,15 @@ ARTICLES=[
    "<ul><li>How long does local SEO take in Malaysia? &mdash; Profile corrections take effect once Google approves the edits, so some changes show within weeks. Pages and reviews build more slowly, which is why the plan above is judged at 90 days rather than 30.</li><li>Do I need a website for local SEO? &mdash; A profile can rank without one, but a location page gives Google far more to assess for relevance than a profile alone, and it is where a visitor decides to call or message you.</li><li>Should my Business Profile be in English or Malay? &mdash; A profile has one description, so write it in the language most of your customers search in and cover the other language on your website with its own page for each location.</li><li>Can I pay Google to rank higher on Maps? &mdash; According to Google, there is no way to pay for a better local ranking. Google Ads can place a sponsored listing on Maps, but it is labelled as an ad and stops when the budget stops.</li></ul>",
    "<h2>Keep reading</h2><ul><li><a href=\"article-google-business-profile-kuala-lumpur.html\">Google Business Profile in Malaysia: the local search asset most KL businesses leave half-built</a></li><li><a href=\"article-seo-services-malaysia-what-you-pay-for.html\">SEO services in Malaysia: what you are actually paying for</a></li><li><a href=\"article-website-design-cost-malaysia.html\">Website design cost in Malaysia: what drives the price</a></li></ul><p><a href=\"service-seo-content.html\">Book a free local SEO audit and we will map the gaps in your Business Profile and location pages before you spend on any package.</a></p>",
   ]),
-  ("website-design-cost-malaysia","Web Design","2026-11-13","Website design price in Malaysia: what drives the cost","Website design price in Malaysia depends on six decisions, not page count: what moves a quote, template vs custom, and the yearly costs to budget.","1517180102446-f3ece451e9d8",
+  ("website-design-cost-malaysia","Web Design","2026-11-13","Website design cost in Malaysia: what drives the price","Website design cost in Malaysia comes down to six decisions. What moves a quote, template vs custom, and the running costs few quotes list upfront.","1517180102446-f3ece451e9d8",
   [
-   "<p>The website design price you are quoted in Malaysia is set by six decisions: how many page types you need, how many languages, which CMS, what the site connects to, who writes the content, and who looks after it after launch. Page count matters far less than most buyers expect. Two ten-page sites can differ several times over in price because one has a booking flow, a CRM link and an Arabic version while the other is a brochure. Our own web projects start from about EUR 4,800, and the rest of this guide shows what moves a number up or down wherever you get your quote.</p>",
+   "<p>A website quote in Malaysia is set by six decisions: how many page types you need, how many languages, which CMS, what the site connects to, who writes the content, and who looks after it after launch. Page count matters far less than most buyers expect. Two ten-page sites can differ several times over in price because one has a booking flow, a CRM link and an Arabic version while the other is a brochure. Our own web projects start from about EUR 4,800, and the rest of this guide shows what moves a number up or down wherever you get your quote.</p>",
    "<h2>What actually drives the price</h2><p>Page templates. A 40-page site built from four templates (home, service, article, contact) costs less to design than a 12-page site where every page is laid out by hand. Ask each provider how many unique templates the quote assumes.</p><p>Languages. Each extra language adds translation, another review round and, for Arabic, a right-to-left layout that has to be tested on its own. Hreflang tags and per-language URLs have to be set up properly, or the versions compete with each other in Google.</p><p>Integrations. A contact form is cheap. A form that creates a lead in your CRM, sends a WhatsApp confirmation and tags the source campaign is a small software project, and it is usually where the business value of the site sits.</p><p>Content. Copywriting, photography and product data are often left out of quotes and later become the reason a launch slips. Decide early who writes what, and in which languages.</p><p>Compliance and speed. Under the Personal Data Protection (Amendment) Act 2024, data controllers must appoint a data protection officer and notify data breaches; according to the law firm Skrine, both obligations came into force on 1 June 2025. Your forms, cookie handling and hosting choice all sit inside that. On speed, Google replaced First Input Delay with Interaction to Next Paint as a Core Web Vital in March 2024, which makes a heavy page builder with a dozen plugins easier to spot in your search data.</p>",
    "<h2>Template, page builder or custom: the options compared</h2><p>A template on WordPress, Wix or Shopify is the cheapest start and works for a single-language brochure site that changes twice a year. The cost arrives later: the theme limits what you can change, and every new requirement becomes another plugin.</p><p>A page-builder site on Divi or Elementor, built by an agency, sits in the middle. Your team can edit it themselves, which is the main reason to choose it. The trade-off is weight: builders add code to every page, and speed work after launch is common.</p><p>A custom build, on WordPress with a bespoke theme or as a static or headless site, costs more upfront. It pays back when the site runs several languages, needs many landing pages for ads and SEO, or has to talk to a CRM, booking system or e-invoicing workflow. For a business that plans to publish every week, the editing workflow matters more than the homepage design.</p>",
-   "<h2>Web design price in Malaysia: what each budget level buys</h2><p>Search for a web design price in Malaysia and you will find package prices that are hard to compare. The difference is rarely the hourly rate; it is what each package leaves out. Read every price as a scope, then check it against the three levels below.</p><p>Entry level: a template site in one language, a contact form and a handful of pages. The price is usually a fixed package, and content, photos, extra revision rounds and the yearly renewals are often billed on top.</p><p>Mid level: a page-builder or lightly customised site with several templates, a second language, basic on-page SEO and a link to WhatsApp or email marketing. This is where quotes differ most, because basic SEO and bilingual mean different things to different providers.</p><p>Custom level: a bespoke design system, three or more languages including Arabic, CRM or booking integrations, structured data and landing pages for ads. The price covers discovery and testing as much as design, and this is the level where a site starts to pay for itself through enquiries.</p><p>Check how tax is shown as well. Since 1 March 2024 the service tax rate on most taxable services in Malaysia, IT services included, has been 8%, under the service tax changes administered by the Royal Malaysian Customs Department. Ask whether each quote is before or after service tax, so you compare like with like.</p>",
    "<h2>Mistakes that inflate the bill</h2><p>Designing before positioning. If the team has not agreed who the site is for and what it should make them do, the design gets revised three times, and every round is billed.</p><p>Comparing quotes by total. Two quotes that differ several times over are rarely for the same scope. Line them up by templates, languages, integrations and content before you compare the bottom line.</p><p>Forgetting the running costs. Hosting, domain renewal, premium plugin licences, backups, security updates and small content changes continue every year. Get them in writing before you sign.</p><p>Owning none of the accounts. The domain, hosting and analytics should be registered in your company's name, with the agency added as a user who can be removed.</p>",
    "<h2>How to get an accurate website design cost in Malaysia</h2><p>Write a one-page brief before you ask anyone for a price. It should name the main audience, the three actions you want visitors to take, the languages, the systems the site must connect to, and who supplies text and images. Send the same brief to every provider, so the quotes can be compared line by line.</p><p>Ask each provider what is excluded; the answer tells you more than the total. Then ask for a live site they built with a similar integration and run it through PageSpeed Insights yourself. For ANAAKA, a client of ours, organic search accounts for 18.45% of revenue, and that depends on the site being built for search from the first template.</p>",
    "<h2>Checklist before you sign a web design quote</h2><ul><li>The quote names the number of unique templates, the languages and every integration, each with its own line.</li><li>It says who writes, translates and approves the content, and what happens to the timeline if content arrives late.</li><li>Yearly running costs are listed separately: hosting, domain, licences, backups, updates and a set number of change hours.</li><li>Domain, hosting, analytics and Search Console are registered to your company, and you receive admin access at launch.</li><li>Forms, cookies and data storage are set up with the PDPA in mind, including where enquiry data is kept and who can see it.</li><li>Redirects from your old URLs and a speed target are part of the scope if you are replacing an existing site.</li></ul>",
-   "<h2>Frequently asked questions</h2><ul><li>What is the website design price in Malaysia for a small business? &mdash; It depends on scope, not page count: a one-language template site sits at the entry level, while a bilingual site linked to WhatsApp or a CRM sits in the middle. Send the same one-page brief to three providers and compare the quotes line by line, before and after service tax.</li><li>How much does a website cost in Malaysia? &mdash; It depends on templates, languages, integrations and content far more than on page count. Ummah Collective's own web projects start from about EUR 4,800; three quotes on the same brief will show you the range for your scope.</li><li>Is a template website enough for a small business? &mdash; Yes, if it runs in one language, changes rarely and does not connect to a CRM or booking system. Once you send ad traffic to it or publish every week, the template usually becomes the bottleneck.</li><li>What delays a website project most? &mdash; Content. Agree who writes and approves each page before design starts; that decision sets the launch date more than the agency's build time does.</li><li>Does the PDPA affect my website? &mdash; Yes. Contact forms, WhatsApp opt-ins and analytics all collect personal data, and the 2024 amendments added breach notification and a data protection officer requirement from 1 June 2025.</li></ul>",
+   "<h2>Frequently asked questions</h2><ul><li>How much does a website cost in Malaysia? &mdash; It depends on templates, languages, integrations and content far more than on page count. Ummah Collective's own web projects start from about EUR 4,800; three quotes on the same brief will show you the range for your scope.</li><li>Is a template website enough for a small business? &mdash; Yes, if it runs in one language, changes rarely and does not connect to a CRM or booking system. Once you send ad traffic to it or publish every week, the template usually becomes the bottleneck.</li><li>What delays a website project most? &mdash; Content. Agree who writes and approves each page before design starts; that decision sets the launch date more than the agency's build time does.</li><li>Does the PDPA affect my website? &mdash; Yes. Contact forms, WhatsApp opt-ins and analytics all collect personal data, and the 2024 amendments added breach notification and a data protection officer requirement from 1 June 2025.</li></ul>",
    "<h2>Keep reading</h2><ul><li><a href=\"article-ecommerce-website-cost-malaysia.html\">Ecommerce website cost in Malaysia: what you actually pay for</a></li><li><a href=\"article-shopify-vs-woocommerce-malaysia.html\">Shopify vs WooCommerce in Malaysia: cost, payments and fit</a></li><li><a href=\"article-website-for-islamic-school.html\">Website for Islamic schools: the enrolment funnel parents trust</a></li><li><a href=\"article-website-relaunch-checklist.html\">Website relaunch checklist: keep your rankings when you redesign</a></li><li><a href=\"article-halal-business-website-design.html\">Halal business website design: trust signals that convert</a></li><li><a href=\"article-website-that-sells.html\">Your website should be your best salesperson</a></li></ul><p><a href=\"service-web-design.html\">Book a free website audit and we will tell you which of these cost drivers apply to your project before you request a single quote.</a></p>",
   ]),
   ("ai-agent-for-small-business","AI Agents","2026-11-12","AI agent for small business: what it does in a working week","An AI agent for small business, followed through one working week: the tasks it takes, the ones that stay human, and what it costs to run.","1620712943543-bcc4688e7485",
@@ -2461,34 +2440,6 @@ def _dhuman(d):
         return _dt.strptime(d,"%Y-%m-%d").strftime("%d %b %Y").lstrip("0")
     except Exception: return d
 
-# 2026-12-02: topic clusters. Every article links to its cluster's pillar guide and money page,
-# so the pages that already rank for buyer searches get internal links (the AI pillar had 1).
-PILLARS={
- 'ai':('choose-ai-automation-agency-malaysia','ai-agents','AI agents for WhatsApp, sales and support'),
- 'web':('website-design-cost-malaysia','web-design','Website design and development'),
- 'seo':('seo-services-malaysia-what-you-pay-for','seo-content','SEO and content that compounds'),
- 'lead':('lead-generation-malaysia-b2b','lead-generation','Lead generation and outbound'),
- 'shariah':('shariah-compliance-audit-digital-business','shariah-audit','Shariah compliance audit'),
-}
-PILLAR_BY_CAT={'Web Design':'web','Web':'web','App Dev':'web','Compliance':'web','Tech':'web','Branding':'web',
- 'SEO':'seo','Local SEO':'seo','AI Search':'seo','Multilingual SEO':'seo','Marketing':'seo','Social Media':'seo',
- 'Lead Generation':'lead','Lead Gen':'lead','Growth':'lead','Market Entry':'lead','Shariah Audit':'shariah'}
-PILLAR_ALT={'choose-ai-automation-agency-malaysia':'ai-agency-malaysia-pricing','website-design-cost-malaysia':'ecommerce-website-cost-malaysia',
- 'seo-services-malaysia-what-you-pay-for':'local-seo-malaysia','lead-generation-malaysia-b2b':'trade-show-lead-follow-up-system',
- 'shariah-compliance-audit-digital-business':'halal-certification-marketing'}
-def _atitle(s):
-    for a in ARTICLES:
-        if a[0]==s: return a[3]
-    return None
-def pillar_box(slug,cat):
-    ps,svc,svct=PILLARS[PILLAR_BY_CAT.get(cat,'ai')]
-    if ps==slug: ps=PILLAR_ALT.get(slug,ps)
-    pt=_atitle(ps)
-    if not pt or ps==slug: return ''
-    return ('<div class="idx reveal" style="margin-top:40px"><div class="eyebrow" style="margin-bottom:8px"><span class="t"></span><span class="mono">Start here</span></div>'
-      f'<a class="idx-row" href="article-{ps}.html"><span class="no">01</span><span class="ti">{pt}</span><span class="go">&rarr;</span></a>'
-      f'<a class="idx-row" href="service-{svc}.html"><span class="no">02</span><span class="ti">{svct}</span><span class="go">&rarr;</span></a></div>')
-
 def article_page(slug,cat,date,title,lede,imgid,blocks):
     crumb='<a href="index.html">Home</a> / <a href="insights.html">Insights</a> / '+cat
     body=phero(crumb,f"{cat} &middot; {_dhuman(date)}",title,"")+f'''
@@ -2496,7 +2447,6 @@ def article_page(slug,cat,date,title,lede,imgid,blocks):
   <div class="art-hero reveal"><img src="{U(imgid)}" class="ld" alt="{_plain(title)}" loading="lazy"></div>
   <p class="lede reveal">{lede}</p>
   <div class="reveal">{''.join(blocks).replace("<strong>","").replace("</strong>","").replace('href="service-custom-crm.html"','href="noon-os.html"')}</div>
-  {pillar_box(slug,cat)}
   <div style="margin-top:36px;display:flex;gap:12px;flex-wrap:wrap"><a href="booking.html?service=audit" class="btn btn-fill" data-i18n="audit">Free AI audit</a><a href="insights.html" class="btn btn-ghost">All insights</a></div>
 </div></div></section>'''+cta()
     ald=_ld({"@context":"https://schema.org","@type":"BlogPosting","headline":_plain(title),"description":_plain(lede),"image":U(imgid),"datePublished":str(date),"dateModified":str(ARTICLE_UPDATED.get(slug,date)),"inLanguage":"en","author":{"@id":SITE+"/#org"},"publisher":{"@id":SITE+"/#org"},"mainEntityOfPage":SITE+"/article-"+slug+".html"})
@@ -2518,7 +2468,6 @@ def home():
     tiles="".join(_tile(s,n,c,y,b,im) for s,n,c,y,b,sc,url,im in feat)
     faq=[("How fast can you ship?","Most builds go from brief to live in weeks, not quarters, using fixed-scope sprints and AI-assisted delivery."),("Do you work outside Malaysia?","Yes. We work across Southeast Asia, Europe (DACH) and the Gulf, in six languages: EN, DE, MS, AR, TR and ZH."),("Can you work white-label?","Yes: direct, white-label behind your agency, or referral partnership."),("What does it cost?","Web from ~&euro;4,800; AI agents and systems scoped per project. Book a call for a fixed quote.")]
     faqs="".join(f'<details class="reveal"><summary>{q}<span class="pl">+</span></summary><p>{a}</p></details>' for q,a in faq)
-    guides="".join(f'<a class="idx-row" href="article-{s}.html"><span class="no">{i:02d}</span><span class="ti">{_atitle(s)}</span><span class="go">&rarr;</span></a>' for i,s in enumerate(['choose-ai-automation-agency-malaysia','website-design-cost-malaysia','seo-services-malaysia-what-you-pay-for'],1))
     body=f'''
 <header class="hero"><div class="wrap">
   <div class="hero-solo">
@@ -2580,7 +2529,6 @@ def home():
 </div></div></section>
 
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2 class="reveal">Questions, answered</h2><div class="eyebrow reveal"><span class="t"></span><span class="mono">(04) &mdash; FAQ</span></div></div><div class="faq">{faqs}</div></div></section>
-<section style="padding-top:0"><div class="wrap"><div class="sh"><h2 class="reveal">Buyer guides</h2><div class="eyebrow reveal"><span class="t"></span><span class="mono">Before you hire anyone</span></div></div><div class="idx reveal">{guides}</div></div></section>
 '''+cta()
     return page("index.html","Ummah Collective — Applied-AI Studio: AI Agents, Web & CRM","Applied-AI studio in Kuala Lumpur: AI agents, business automation, premium websites and custom CRM for modern and halal-economy businesses.",body,aurora="default")
 

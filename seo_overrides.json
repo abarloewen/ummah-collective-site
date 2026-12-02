@@ -297,8 +297,7 @@
 "description": "Chatbot vs AI agent: a chatbot answers from a script, an agent looks things up and acts in your systems. What each costs, and which one to buy."
 },
 "article-ai-solutions-for-smes-malaysia.html": {
-"description": "AI solutions for businesses in Malaysia, mapped to how SMEs really run on WhatsApp and spreadsheets: what to automate first and a 90-day plan.",
-"title": "AI Solutions for Business in Malaysia: Where SMEs Start"
+"description": "AI solutions for SMEs in Malaysia, mapped to how small firms really run on WhatsApp and spreadsheets. A practical map of where to put AI to work first."
 },
 "article-before-you-automate.html": {
 "description": "Before you automate, map the work. The short operations audit that shows which processes are worth automating, and why buying the tool first fails."
@@ -355,8 +354,8 @@
 "description": "Trade show lead follow-up in 72 hours: capture context at the stand, sort leads within 24 hours, and send a personal first message before buyers forget."
 },
 "article-whatsapp-automation-malaysia.html": {
-"description": "WhatsApp automation for Malaysian businesses: auto-replies, bookings, follow-ups and CRM sync on the channel customers already use, and where to start.",
-"title": "WhatsApp Automation in Malaysia: Where Businesses Should Start"
+"description": "WhatsApp marketing in Malaysia starts where customers already message you. How WhatsApp automation turns your busiest channel into a system you run.",
+"title": "WhatsApp marketing in Malaysia: a WhatsApp automation guide"
 },
 "de/about.html": {
 "description": "Ummah Collective wurde 2022 von Attila von Barloewen gegründet. Lernen Sie Team, Prinzipien und Märkte kennen, von Kuala Lumpur bis Berlin.",
@@ -799,8 +798,7 @@
 "description": "Setiap aplikasi membuat keputusan tentang wang, kontrak dan pemujukan, kebanyakannya melalui tetapan lalai yang tiada siapa pilih. Bina dengan prinsip."
 },
 "ms/article-sme-digitalisation-grant-digital-systems.html": {
-"description": "Geran digitalisasi PKS 2026: 50% sehingga RM5,000 untuk sistem digital. Apa yang dilindungi, mengapa tuntutan gagal, dan cara belanjakan supaya ia menjana hasil.",
-"title": "Geran Digitalisasi PKS 2026: Apa yang Dilindungi & Cara Guna"
+"description": "Lima puluh peratus sehingga RM5,000 ialah wang sebenar bagi perniagaan kecil, namun kebanyakannya lenyap pada alat yang terhenti sebaik langganan tamat."
 },
 "ms/article-social-media-automation-what-to-automate.html": {
 "description": "Kebanyakan automasi media sosial gagal bukan kerana alatnya lemah, tetapi kerana ia ditujukan pada separuh kerja yang tidak pernah menjadi punca kesesakan."
@@ -1728,11 +1726,11 @@
 },
 "ms/article-website-design-cost-malaysia.html": {
 "title": "Harga buat website di Malaysia: apa yang menentukan kos",
-"description": "Harga buat website di Malaysia bergantung pada enam keputusan, bukan jumlah halaman: apa yang naikkan sebut harga, templat atau custom, dan kos tahunan."
+"description": "Harga buat website di Malaysia: enam faktor yang menentukan sebut harga, templat atau custom, dan kos berjalan yang perlu ditanya sebelum menandatangani."
 },
 "ar/article-website-design-cost-malaysia.html": {
-"title": "سعر تصميم المواقع في ماليزيا: ما الذي يحدد التكلفة",
-"description": "سعر تصميم المواقع في ماليزيا تحدده ست قرارات لا عدد الصفحات: ما الذي يرفع عرض السعر، والقالب الجاهز أو التصميم الخاص، والتكاليف السنوية."
+"title": "تكلفة تصميم المواقع في ماليزيا: ما الذي يحدد السعر",
+"description": "تكلفة تصميم المواقع في ماليزيا: العوامل الست التي تحدد عرض السعر، والقالب الجاهز أو التصميم الخاص، وتكاليف التشغيل التي يجب السؤال عنها قبل التوقيع."
 },
 "ms/article-local-seo-malaysia.html": {
 "title": "SEO tempatan Malaysia: pelan 90 hari untuk PKS — Ummah Collective",
@@ -1837,17 +1835,5 @@
 "ar/article-ecommerce-website-cost-malaysia.html": {
 "title": "تكلفة إنشاء متجر إلكتروني في ماليزيا: على ماذا تدفع",
 "description": "تكلفة إنشاء متجر إلكتروني في ماليزيا: أثر الكتالوج وطرق الدفع والشحن والربط مع الأنظمة، وتكاليف التشغيل السنوية التي يجب احتسابها مسبقاً."
-},
-"article-website-design-cost-malaysia.html": {
-"title": "Website Design Price in Malaysia (2026): What Drives the Cost",
-"description": "Website design price in Malaysia depends on six decisions, not page count: what moves a quote, template vs custom, and the yearly costs to budget."
-},
-"article-pdpa-website-compliance-malaysia.html": {
-"title": "PDPA Website Compliance in Malaysia: Consent, Cookies & Data",
-"description": "What the PDPA and its 2024 amendment mean for a Malaysian website: consent notices, cookies, ad pixels, CRM data and the practical minimum for an SME."
-},
-"article-google-business-profile-kuala-lumpur.html": {
-"title": "Google Business Profile in Malaysia: A Setup Guide for KL",
-"description": "Google Business Profile in Malaysia: the primary category, reviews, services, photos and posts most KL profiles leave unfinished, plus a monthly routine."
 }
 }
