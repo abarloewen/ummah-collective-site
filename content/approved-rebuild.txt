@@ -1,0 +1,2 @@
+until=2026-12-04
+Approved by Attila on 3 Dec 2026 ("Ok go"): site-wide SEO changes in commits ee3a029, 80cb955 and db7ec88 (pillar links on articles, service guides, home buyer guides, FAQ schema, website-design-price refresh, new titles). The next Blog engine build regenerates most pages once; tools/verify_publish.py allows those .html changes until the date above. Delete this file after that run.
