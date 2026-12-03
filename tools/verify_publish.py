@@ -28,6 +28,17 @@ def main(slug, also=()):
     changed = [ln[3:].strip().strip('"') for ln in out.splitlines() if ln.strip()]
     changed = [c for c in changed if "__pycache__" not in c]
     extra = sorted(c for c in changed if c not in allowed)
+    # Approved site-wide rebuild: content/approved-rebuild.txt holds "until=YYYY-MM-DD" and a reason.
+    # Until that date (KL), regenerated .html pages are allowed; anything else still fails.
+    mk = "content/approved-rebuild.txt"
+    if extra and os.path.exists(mk):
+        import datetime
+        m = re.search(r"until=(\d{4}-\d{2}-\d{2})", open(mk, encoding="utf-8").read())
+        today = (datetime.datetime.utcnow() + datetime.timedelta(hours=8)).date().isoformat()
+        if m and today <= m.group(1):
+            html = [c for c in extra if c.endswith(".html")]
+            print(f"note: approved rebuild until {m.group(1)}: allowing {len(html)} regenerated page(s)")
+            extra = [c for c in extra if not c.endswith(".html")]
     problems = []
     if extra:
         problems.append(f"build changed {len(extra)} unexpected file(s), e.g. {extra[:8]}")
