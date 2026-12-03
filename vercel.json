@@ -5,9 +5,36 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+        }
+      ]
+    },
+    {
+      "source": "/article-:slug(guardrails-before-agents|taste-is-the-moat|entering-the-gulf|before-you-automate|outbound-that-earns-trust|one-source-of-truth|europe-to-kuala-lumpur|digital-frontier|halal-marketing|collaborate-digitalize|multilingual-by-design).html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/:lang(ar|de|ms|tr|zh)/article-:slug(guardrails-before-agents|taste-is-the-moat|entering-the-gulf|before-you-automate|outbound-that-earns-trust|one-source-of-truth|europe-to-kuala-lumpur|digital-frontier|halal-marketing|collaborate-digitalize|multilingual-by-design).html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
       ]
     },
     {
