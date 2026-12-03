@@ -19,19 +19,18 @@ try:
 except Exception as _e:
     print("i18n_data not loaded:", _e)
 
-CDN=('<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>'
-     '<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>'
+CDN=('<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>'
      '<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>'
-     '<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>'
-     '<script defer src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>')
+     '<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>')
 def _cdn(body):
-    """2026-11-07 (M18): every library stays `defer`; lottie-web only ships on pages that render a .lottie-box.
-    three.js/GSAP/Lenis drive the aurora, reveals and smooth scroll that uc.js boots on every page."""
-    return CDN if 'lottie-box' in body else CDN.replace('<script defer src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>','')
+    """2026-12-03: three.js and lottie-web are no longer in the page head; uc.js loads them on demand
+    (three.js when the aurora can run, after idle; lottie only where a .lottie-box or the boot intro needs it).
+    GSAP/Lenis stay `defer`: they drive the reveals and smooth scroll on every page."""
+    return CDN
 # Perf/SEO head block (2026-07-04): preconnect to every external origin, fonts moved
 # from uc.css @import (render-blocking chain) to <link> here, social card og-image-2026.png.
 PERF=('<style>html{background:#0B0F0E;color:#F6F3EC}body{background:#0B0F0E;margin:0}</style>'
-      '<script async src="https://www.googletagmanager.com/gtag/js?id=G-HWF39V3XM0"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'consent\',\'default\',{ad_storage:\'denied\',ad_user_data:\'denied\',ad_personalization:\'denied\',analytics_storage:\'denied\'});try{if(localStorage.getItem(\'uc_consent\')===\'granted\')gtag(\'consent\',\'update\',{analytics_storage:\'granted\'})}catch(e){}gtag(\'js\',new Date());gtag(\'config\',\'G-HWF39V3XM0\');</script>'
+      '<script async src="https://www.googletagmanager.com/gtag/js?id=G-HWF39V3XM0"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'consent\',\'default\',{ad_storage:\'denied\',ad_user_data:\'denied\',ad_personalization:\'denied\',analytics_storage:\'granted\'});gtag(\'consent\',\'default\',{analytics_storage:\'denied\',region:[\'AT\',\'BE\',\'BG\',\'HR\',\'CY\',\'CZ\',\'DK\',\'EE\',\'FI\',\'FR\',\'DE\',\'GR\',\'HU\',\'IE\',\'IT\',\'LV\',\'LT\',\'LU\',\'MT\',\'NL\',\'PL\',\'PT\',\'RO\',\'SK\',\'SI\',\'ES\',\'SE\',\'IS\',\'LI\',\'NO\',\'GB\',\'CH\']});try{var _uc=localStorage.getItem(\'uc_consent\');if(_uc===\'granted\'||_uc===\'denied\')gtag(\'consent\',\'update\',{analytics_storage:_uc})}catch(e){}gtag(\'js\',new Date());gtag(\'config\',\'G-HWF39V3XM0\');</script>'
       '<meta name="theme-color" content="#0B0F0E">'
       '<link rel="manifest" href="site.webmanifest">'
       '<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="UMMAH">'
@@ -3277,6 +3276,19 @@ def main():
     print("Localized trees:",_loc)
     print("SEO overrides applied:",_apply_seo_overrides())
     print("Hand-written pages synced:",_fix_static_pages())
+    # 2026-12-03 (Attila: "hide from Google"): old WordPress-era opinion posts Google crawled but would not index.
+    # They stay online for anyone with the link, but carry noindex and leave the sitemap.
+    HIDDEN=["guardrails-before-agents","taste-is-the-moat","entering-the-gulf","before-you-automate","outbound-that-earns-trust",
+            "one-source-of-truth","europe-to-kuala-lumpur","digital-frontier","halal-marketing","collaborate-digitalize","multilingual-by-design"]
+    _nh=0
+    for s in HIDDEN:
+        EXCLUDE.add("article-"+s+".html")
+        for l in [""]+[x+"/" for x in LOC_LANGS]:
+            fp=os.path.join(OUT,l+"article-"+s+".html")
+            if os.path.exists(fp):
+                h=open(fp,encoding="utf-8").read(); h2=h.replace('<meta name="robots" content="index,follow">','<meta name="robots" content="noindex,follow">',1)
+                if h2!=h: open(fp,"w",encoding="utf-8").write(h2); _nh+=1
+    print("Hidden from Google (noindex):",_nh)
     urls=[SITE+"/"+("" if f=="index.html" else f) for f in m if f not in EXCLUDE]
     urls+= [SITE+"/"+l+"/"+("" if f=="index.html" else f) for l in LOC_LANGS for f in m if f not in EXCLUDE and l in _alangs(f)]
     urls.append(SITE+"/audit.html")  # 2026-11-07 (M6): hand-written, EN only, now indexable
