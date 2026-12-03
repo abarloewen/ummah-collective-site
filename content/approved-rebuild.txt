@@ -1,0 +1,2 @@
+until=2026-12-06
+Approved by Attila on 3 Dec 2026 (one run until 6 Dec): site-wide head changes in build.py from branch speed-consent (three.js and lottie load on demand, region-based analytics consent, noindex for 11 old posts). The next Blog engine build regenerates most pages once; tools/verify_publish.py allows those .html changes until the date above. Delete this file after that run.
