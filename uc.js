@@ -743,6 +743,16 @@
     tr:{k:'Görüşme planla',kA:'Ücretsiz AI denetimi',h1:'Size nasıl yardımcı olabiliriz?',s1:'En yakın seçeneği seçin ve nereye bakmamız gerektiğini söyleyin.',hA:'Ücretsiz AI denetiminiz',sA:'Anında puan, 48 saat içinde yazılı bulgular ve 30 dakikalık bir değerlendirme görüşmesi. Ücretsiz. Satış konuşması yok.',h2:'Tercih ettiğiniz saat',s2:'Bir iş günü içinde e-postayla onaylıyoruz. Saatler kendi saat diliminizde, Malezya saati (MYT) parantez içinde gösterilir.',h3:'Size nasıl ulaşalım',s3:'Ücretsiz. 30 dakika. Yazılı bir sonraki adım.',stepOf:'Adım {n} / 3',selected:'Seçilen',change:'Değiştir',web:'Web siteniz',webPh:'sirketiniz.com',company:'Şirket',opt:'isteğe bağlı',name:'Ad soyad',email:'E-posta',phone:'Telefon veya WhatsApp',msg:'Bilmemiz gereken bir şey var mı?',msgPh:'Hedefler, çözülecek sorun, bir son tarih',next:'İleri',back:'Geri',send:'Talebi gönder',sending:'Gönderiliyor…',hint:'Saatleri görmek için bir gün seçin.',eSvc:'Devam etmek için ihtiyacınızı seçin.',eWeb:'Neyi denetleyeceğimizi bilmemiz için web sitenizi ekleyin.',eUrl:'Bu web adresi doğru görünmüyor.',eSlot:'Devam etmek için bir gün ve saat seçin.',eName:'Lütfen adınızı yazın.',eEmail:'Bu e-posta adresi doğru görünmüyor. Saatinizi onaylamak için ona ihtiyacımız var.',note:'Göndererek talebinizle ilgili sizinle iletişime geçmemizi kabul etmiş olursunuz.',wa:'WhatsApp’tan yazın',dH:'Talebiniz alındı.',dT:'Tercih ettiğiniz saat: {t}. Bir iş günü içinde e-postayla onaylıyoruz.',dA:'Yazılı bulgularınız 48 saat içinde gelir. Görüşmenin saatini e-postayla onaylıyoruz.',dP:'Şirket profilimizi okuyun (PDF)',fH:'Gönderilemedi.',fT:'Talebiniz bize ulaşmadı. E-posta veya WhatsApp ile gönderin, bir iş günü içinde yanıt veriyoruz.',fE:'E-posta gönderin',fW:'WhatsApp’tan yazın',fR:'Tekrar deneyin',close:'Kapat',
       svc:{'ai-agents':['AI ajanları','Gece gündüz yanıtlar, nitelendirir ve takip eder'],'automation':['Otomasyon','Manuel adımları kaldırın'],'custom-crm':['Özel CRM','Ekibinizin üzerinde çalıştığı sistem'],'app-development':['Uygulama & yazılım','Özel uygulamalar, hızla teslim'],'web-design':['Web tasarımı','Ziyaretleri taleplere dönüştüren siteler'],'branding':['Marka','Kimlik ve konumlandırma'],'lead-generation':['Müşteri adayı üretimi','Büyüyen bir satış hattı'],'seo-content':['SEO & içerik','Google’da ve AI yanıtlarında bulunun'],'social-media-automation':['Sosyal medya otomasyonu','Saatlerinizi harcamadan düzenli paylaşım'],'shariah-audit':['Şeriata uygunluk denetimi','Dijital operasyonlarınızın yapılandırılmış incelemesi'],'audit':['Ücretsiz AI denetimi','Puan, yazılı bulgular, 30 dakikalık görüşme'],'other':['Başka bir şey','Neye ihtiyacınız olduğunu yazın']}}
   };
+  /* 2026-12-04 conversion pass: skip-the-calendar option, WhatsApp shortcut, flexible-time confirmation */
+  var BK_ADD={
+    en:{skip:'None of these times work? Skip, we’ll suggest two.',dF:'Thank you. We’ll email you two time options within one working day.',waQ:'Prefer a quick chat? Message us on WhatsApp'},
+    de:{skip:'Keine Zeit passt? Überspringen, wir schlagen zwei vor.',dF:'Danke. Wir schicken Ihnen innerhalb eines Werktags zwei Terminvorschläge per E-Mail.',waQ:'Lieber kurz schreiben? Nachricht per WhatsApp'},
+    ms:{skip:'Tiada masa yang sesuai? Langkau, kami cadangkan dua.',dF:'Terima kasih. Kami akan e-mel dua pilihan masa dalam satu hari bekerja.',waQ:'Lebih suka berbual? Hantar mesej WhatsApp'},
+    ar:{skip:'لا يناسبك أي موعد؟ تخطَّ هذه الخطوة وسنقترح موعدين.',dF:'شكرًا لك. سنرسل إليك موعدين مقترحين عبر البريد الإلكتروني خلال يوم عمل واحد.',waQ:'تفضّل محادثة سريعة؟ راسلنا عبر واتساب'},
+    zh:{skip:'这些时间都不合适？跳过，我们会建议两个时间。',dF:'谢谢。我们会在一个工作日内通过电子邮件发送两个可选时间。',waQ:'想直接聊？通过 WhatsApp 联系我们'},
+    tr:{skip:'Bu saatlerin hiçbiri uymuyor mu? Atlayın, biz iki saat önerelim.',dF:'Teşekkürler. Bir iş günü içinde e-postayla iki saat seçeneği göndereceğiz.',waQ:'Hızlıca yazmak mı istersiniz? WhatsApp’tan yazın'}
+  };
+  for(var _bl in BK_ADD){ if(BK_STR[_bl]) for(var _bk in BK_ADD[_bl]) BK_STR[_bl][_bk]=BK_ADD[_bl][_bk]; }
   var BK_SVC=['ai-agents','automation','custom-crm','app-development','web-design','branding','lead-generation','seo-content','social-media-automation','shariah-audit','audit','other'];
   var BK_ALIAS={'noon-os':'custom-crm','free-audit':'audit','ai-audit':'audit'};
   var BK_EXTRA={'launch-bundle':'Launch Bundle'};  /* product presets kept as-is (product names are not translated) */
@@ -778,11 +788,12 @@
         +'<div class="ucbk-chosen" hidden><span class="ucbk-chk">'+esc(T.selected)+': <b class="ucbk-chn"></b></span><button type="button" class="ucbk-chg">'+esc(T.change)+'</button></div>'
         +'<div class="ucbk-opts" role="group" aria-labelledby="ucbkH">'+BK_SVC.map(svcTile).join('')+'</div>'
         +'<p class="ucbk-err" id="ucbkEsvc" role="alert" hidden></p>'
-        +'<div class="ucbk-row"><label class="ucbk-lw"><span class="ucbk-lt">'+esc(T.web)+' <i class="ucbk-optl">('+esc(T.opt)+')</i></span><input name="website" type="text" inputmode="url" autocomplete="url" dir="ltr" placeholder="'+esc(T.webPh)+'" aria-describedby="ucbkEweb"><span class="ucbk-err" id="ucbkEweb" role="alert" hidden></span></label>'
+        +'<a class="ucbk-waq" href="'+WA+'" target="_blank" rel="noopener">'+esc(T.waQ)+' <span aria-hidden="true">'+(RTL?'&larr;':'&rarr;')+'</span></a>'
+        +'<div class="ucbk-row ucbk-wrow"><label class="ucbk-lw"><span class="ucbk-lt">'+esc(T.web)+' <i class="ucbk-optl">('+esc(T.opt)+')</i></span><input name="website" type="text" inputmode="url" autocomplete="url" dir="ltr" placeholder="'+esc(T.webPh)+'" aria-describedby="ucbkEweb"><span class="ucbk-err" id="ucbkEweb" role="alert" hidden></span></label>'
         +'<label><span class="ucbk-lt">'+esc(T.company)+' <i>('+esc(T.opt)+')</i></span><input name="company" autocomplete="organization"></label></div>'
       +'</div>'
       /* step 2: preferred time */
-      +'<div class="ucbk-step" data-step="1"><div class="ucbk-days" id="ucbkDays" role="group" aria-label="'+esc(T.h2)+'"></div><div class="ucbk-slots" id="ucbkSlots" role="group" aria-label="'+esc(T.h2)+'"><div class="ucbk-slothint">'+esc(T.hint)+'</div></div><p class="ucbk-err" id="ucbkEslot" role="alert" hidden></p></div>'
+      +'<div class="ucbk-step" data-step="1"><div class="ucbk-days" id="ucbkDays" role="group" aria-label="'+esc(T.h2)+'"></div><div class="ucbk-slots" id="ucbkSlots" role="group" aria-label="'+esc(T.h2)+'"><div class="ucbk-slothint">'+esc(T.hint)+'</div></div><p class="ucbk-err" id="ucbkEslot" role="alert" hidden></p><button type="button" class="ucbk-skip">'+esc(T.skip)+'</button></div>'
       /* step 3: contact */
       +'<div class="ucbk-step" data-step="2"><div class="ucbk-row"><label>'+esc(T.name)+'<input name="name" required autocomplete="name" aria-describedby="ucbkEname"><span class="ucbk-err" id="ucbkEname" role="alert" hidden></span></label>'
         +'<label>'+esc(T.email)+'<input name="email" type="email" inputmode="email" autocomplete="email" required dir="ltr" placeholder="you@company.com" aria-describedby="ucbkEemail"><span class="ucbk-err" id="ucbkEemail" role="alert" hidden></span></label></div>'
@@ -798,7 +809,8 @@
     var steps=[].slice.call(m.querySelectorAll('.ucbk-step')), dots=[].slice.call(m.querySelectorAll('.ucbk-prog i'));
     var prevb=m.querySelector('.ucbk-prev'), nextb=m.querySelector('.ucbk-next'), H=m.querySelector('#ucbkH'), S=m.querySelector('#ucbkS'), K=m.querySelector('#ucbkK'), N=m.querySelector('#ucbkN');
     var daysEl=m.querySelector('#ucbkDays'), slotsEl=m.querySelector('#ucbkSlots'), opts=m.querySelector('.ucbk-opts'), chosen=m.querySelector('.ucbk-chosen'), webIn=form.querySelector('[name=website]'), webLab=m.querySelector('.ucbk-lw .ucbk-optl');
-    var step=0, evStep=-1, picked='', audit=false, preset=false, DAYS=[], slot=null, opener=null, inerted=[], sent=false, lastKey=null;
+    var step=0, evStep=-1, picked='', audit=false, preset=false, DAYS=[], slot=null, opener=null, inerted=[], sent=false, lastKey=null, flex=false;
+    var wrow=m.querySelector('.ucbk-wrow'), waq=m.querySelector('.ucbk-waq'), skipb=m.querySelector('.ucbk-skip');
     /* ---- slots: generated in MYT, shown in the visitor's own time zone (MYT in brackets) ---- */
     function buildDays(){
       DAYS=[]; var now=Date.now(), my=new Date(now+8*36e5), byKey={}, order=[];
@@ -819,10 +831,10 @@
     function renderSlots(d){
       slotsEl.innerHTML=d.slots.map(function(s,i){ var lt=tLocal(s.at), mt=tMYT(s.at); var lab=(fD?fD.format(s.at):'')+' '+lt+(sameTZ?' MYT':' ('+mt+' MYT)');
         return '<button type="button" class="ucbk-slot" data-i="'+i+'" aria-pressed="false" aria-label="'+esc(lab)+'"><b dir="ltr">'+esc(lt)+'</b>'+(sameTZ?'<i>MYT</i>':'<i dir="ltr">('+esc(mt)+' MYT)</i>')+'</button>'; }).join('');
-      slotsEl.querySelectorAll('.ucbk-slot').forEach(function(b){ b.addEventListener('click',function(){ slotsEl.querySelectorAll('.ucbk-slot').forEach(function(x){x.classList.remove('sel');x.setAttribute('aria-pressed','false');}); b.classList.add('sel'); b.setAttribute('aria-pressed','true'); slot=d.slots[+b.getAttribute('data-i')]; err('ucbkEslot',''); }); });
+      slotsEl.querySelectorAll('.ucbk-slot').forEach(function(b){ b.addEventListener('click',function(){ slotsEl.querySelectorAll('.ucbk-slot').forEach(function(x){x.classList.remove('sel');x.setAttribute('aria-pressed','false');}); b.classList.add('sel'); b.setAttribute('aria-pressed','true'); slot=d.slots[+b.getAttribute('data-i')]; flex=false; err('ucbkEslot',''); }); });
     }
     function slotText(){ if(!slot) return ''; var lab=(fD?fD.format(slot.at):'')+', '+tLocal(slot.at); return sameTZ?lab+' MYT':lab+' ('+tMYT(slot.at)+' MYT)'; }
-    function slotMYT(){ if(!slot) return '-'; var d; try{ d=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kuala_Lumpur'}).format(slot.at); }catch(e){ d=''; }
+    function slotMYT(){ if(!slot) return flex?'FLEXIBLE - visitor skipped the calendar, email them two time options':'-'; var d; try{ d=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kuala_Lumpur'}).format(slot.at); }catch(e){ d=''; }
       return d+' '+tMYT(slot.at)+' MYT'+(sameTZ?'':' (visitor local '+tLocal(slot.at)+(TZ?', '+TZ:'')+')'); }
     /* ---- errors ---- */
     function err(id,msg,field){ var e=m.querySelector('#'+id); if(!e) return; e.textContent=msg||''; e.hidden=!msg; if(field){ if(msg) field.setAttribute('aria-invalid','true'); else field.removeAttribute('aria-invalid'); } }
@@ -835,6 +847,9 @@
       if(preset&&!audit) m.querySelector('.ucbk-chn').textContent=svcName(picked);
       if(webLab) webLab.hidden=audit;  /* website required in audit mode */
       webIn.required=audit;
+      /* booking mode: step 1 is one tap (website/company move to the contact step); audit mode keeps the website up front */
+      if(audit){ if(wrow.parentNode!==steps[0]) steps[0].appendChild(wrow); }
+      else if(wrow.parentNode!==steps[2]) steps[2].insertBefore(wrow,steps[2].querySelector('.ucbk-full'));
       opts.querySelectorAll('.ucbk-opt').forEach(function(x){ var on=x.getAttribute('data-val')===picked; x.classList.toggle('sel',on); x.setAttribute('aria-pressed',on?'true':'false'); });
     }
     function heads(){ if(step===0) return audit?[T.hA,T.sA]:[T.h1,T.s1]; if(step===1) return [T.h2,T.s2]; return [T.h3,audit?T.sA:T.s3]; }
@@ -857,11 +872,13 @@
       clearErr();
       if(n===0){
         if(!audit&&!picked){ err('ucbkEsvc',T.eSvc); focusEl(opts.querySelector('.ucbk-opt')); return false; }
+      }
+      if((n===0&&audit)||(n===2&&!audit)){
         var w=webIn.value.trim();
         if(audit&&!w){ err('ucbkEweb',T.eWeb,webIn); focusEl(webIn); return false; }
         if(w&&!URL_RE.test(w)){ err('ucbkEweb',T.eUrl,webIn); focusEl(webIn); return false; }
       }
-      if(n===1&&!slot){ err('ucbkEslot',T.eSlot); focusEl(daysEl.querySelector('.sel')?slotsEl.querySelector('.ucbk-slot'):daysEl.querySelector('.ucbk-day')); return false; }
+      if(n===1&&!slot&&!flex){ err('ucbkEslot',T.eSlot); focusEl(daysEl.querySelector('.sel')?slotsEl.querySelector('.ucbk-slot'):daysEl.querySelector('.ucbk-day')); return false; }
       if(n===2){
         var nm=form.querySelector('[name=name]'), em=form.querySelector('[name=email]'), bad=null;
         if(!nm.value.trim()){ err('ucbkEname',T.eName,nm); bad=bad||nm; }
@@ -874,7 +891,9 @@
     opts.querySelectorAll('.ucbk-opt').forEach(function(b){ b.addEventListener('click',function(){ picked=b.getAttribute('data-val');
       if(picked==='audit'){ audit=true; preset=false; }
       setMode(); err('ucbkEsvc',''); render(false); if(audit){ var h=heads(); H.textContent=h[0]; S.textContent=h[1]; }
-      setTimeout(function(){ focusEl(webIn); },40); }); });
+      if(audit) setTimeout(function(){ focusEl(webIn); },40);
+      else setTimeout(function(){ if(step===0) go2(1); },220); }); });  /* one tap moves on */
+    skipb.addEventListener('click',function(){ flex=true; slot=null; daysEl.querySelectorAll('.sel').forEach(function(x){x.classList.remove('sel');x.setAttribute('aria-pressed','false');}); slotsEl.innerHTML='<div class="ucbk-slothint">'+esc(T.hint)+'</div>'; err('ucbkEslot',''); ucEv('booking_skip_time',{mode:audit?'free-audit':'booking'}); go2(2); });
     m.querySelector('.ucbk-chg').addEventListener('click',function(){ preset=false; setMode(); focusEl(opts.querySelector('.ucbk-opt.sel')||opts.querySelector('.ucbk-opt')); });
     nextb.addEventListener('click',function(){ go2(step+1); });
     prevb.addEventListener('click',function(){ clearErr(); step=Math.max(0,step-1); render(); });
@@ -900,9 +919,9 @@
       var key=sv||'';
       opener=from||document.activeElement;
       if(sent||key!==lastKey){  /* keep half-filled answers when the same popup is reopened (Esc no longer loses state) */
-        try{form.reset();}catch(e){} clearErr(); slot=null; sent=false;
+        try{form.reset();}catch(e){} clearErr(); slot=null; flex=false; sent=false;
         audit=(sv==='audit'); picked=audit?'audit':(sv&&(T.svc[sv]||BK_EXTRA[sv])?sv:''); preset=!!picked&&!audit;
-        step=0; buildDays();
+        step=preset?1:0; buildDays();  /* service already known from the button: start at the time step */
       }
       lastKey=key; setMode();
       form.hidden=false; done.hidden=true; fail.hidden=true; go.disabled=false; go.textContent=T.send;
@@ -916,6 +935,7 @@
     }
     function close(){
       if(!m.classList.contains('on')) return;
+      if(!sent) ucEv('booking_close',{step:step+1,mode:audit?'free-audit':'booking'});  /* shows where people drop */
       m.classList.remove('on'); m.setAttribute('aria-hidden','true');
       document.documentElement.style.overflow=''; document.documentElement.classList.remove('ucbk-open');
       try{ if(window.__lenis) window.__lenis.start(); }catch(e){}
@@ -949,7 +969,7 @@
         go.disabled=false; go.textContent=T.send;
         if(res.some(Boolean)){
           sent=true; form.hidden=true; done.hidden=false;
-          m.querySelector('.ucbk-dsub').textContent=audit?T.dA:T.dT.replace('{t}',shown);
+          m.querySelector('.ucbk-dsub').textContent=audit?T.dA:(slot?T.dT.replace('{t}',shown):T.dF);
           ucEv('generate_lead',{lead_type:audit?'free-audit':'booking',service:service||'',page:location.pathname});
           focusEl(done.querySelector('.ucbk-h'));
         } else {
