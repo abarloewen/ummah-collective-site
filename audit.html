@@ -180,7 +180,11 @@ document.getElementById('uxF4').addEventListener('submit',async function(e){e.pr
     var au=(j.lighthouseResult||{}).audits||{};
     ['largest-contentful-paint','cumulative-layout-shift','total-blocking-time'].forEach(function(k){
       if(au[k]&&au[k].displayValue)S.cwv.push((k==='largest-contentful-paint'?'LCP ':(k==='cumulative-layout-shift'?'CLS ':'TBT '))+au[k].displayValue);});
-  }catch(err){}
+  }catch(err){
+    /* 2026-12-20: Google PageSpeed without a key often answers 429 - fall back to our own instant HTML check (no speed score) */
+    try{ var r2=await fetch('https://bcxwrqdfebdogglkypof.supabase.co/functions/v1/uc-audit?url='+encodeURIComponent(D.url),{signal:(window.AbortSignal&&AbortSignal.timeout)?AbortSignal.timeout(20000):undefined});
+      var j2=await r2.json(); if(j2&&j2.seo!=null){S.seo=j2.seo;S.bp=j2.bp;S.a11y=j2.a11y;} }catch(e2){}
+  }
   clearInterval(tick);
   D.scores='perf:'+S.perf+' seo:'+S.seo+' bp:'+S.bp+' a11y:'+S.a11y+' | '+S.cwv.join(' ');
   var F=[];
