@@ -221,6 +221,11 @@
       "permanent": true
     },
     {
+      "source": "/:lang(de|ms|ar|zh|tr)/service-seo.html",
+      "destination": "/:lang/service-seo-content.html",
+      "permanent": true
+    },
+    {
       "source": "/service-social-media.html",
       "destination": "/service-social-media-automation.html",
       "permanent": true
