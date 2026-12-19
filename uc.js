@@ -11,8 +11,19 @@
      uc.js's own sends set UC_SELF so they are not double-counted (they fire their own event). */
   var UC_SELF=false;
   function ucLeadType(){ var p=location.pathname; return /audit\.html/.test(p)?'free-audit':/meet\.html/.test(p)?'meet':/contact\.html/.test(p)?'contact':/founders-club/.test(p)?'founders-club':/ummah-hub/.test(p)?'hub':'form'; }
+  /* 2026-12-20: Formsubmit became slow/unreliable (47-64 s, 500s). Every Formsubmit POST is now sent to our own
+     lead endpoint (Supabase uc-lead): it saves the lead at once and emails info@ via Formsubmit in the background. */
+  var UC_LEAD='https://bcxwrqdfebdogglkypof.supabase.co/functions/v1/uc-lead';
   (function(){ if(!window.fetch) return; var of=window.fetch;
-    window.fetch=function(u,o){ var self=UC_SELF, pr=of.apply(this,arguments);
+    window.fetch=function(u,o){ var self=UC_SELF, args=arguments;
+      try{ var u0=typeof u==='string'?u:((u&&u.url)||''), m0=(o&&o.method)||'GET';
+        if(/^https:\/\/formsubmit\.co\//i.test(u0)&&/post/i.test(m0)&&o){ var o2={}; for(var k in o) o2[k]=o[k]; delete o2.mode;
+          var b=o2.body;
+          if(typeof b==='string'){ try{ var j=JSON.parse(b); if(!j.page) j.page=location.href; o2.body=JSON.stringify(j); o2.headers={'Content-Type':'application/json',Accept:'application/json'}; }catch(e){} }
+          else if(b&&typeof FormData!=='undefined'&&b instanceof FormData){ if(!b.has('page')) b.append('page',location.href); o2.headers={Accept:'application/json'}; }
+          args=[UC_LEAD,o2]; }
+      }catch(e){}
+      var pr=of.apply(this,args);
       try{ var url=typeof u==='string'?u:((u&&u.url)||''), meth=(o&&o.method)||(u&&u.method)||'GET';
         if(!self&&/formsubmit\.co\/ajax\//i.test(url)&&/post/i.test(meth)){
           pr.then(function(r){ if(!r.ok) return; var fire=function(){ ucEv('generate_lead',{lead_type:ucLeadType(),page:location.pathname}); };
@@ -209,6 +220,23 @@
       var t=el.textContent.trim(); if(t&&t.length<=600) el.setAttribute('data-en',t);
     });
   }
+  /* ---------- Founders Club (event was 11 Jul 2026): close the application form and keep the page out of Google (2026-12-20) ---------- */
+  (function(){ if(!/founders-club\.html/.test(location.pathname)) return;
+    var m=document.createElement('meta'); m.name='robots'; m.content='noindex, follow'; document.head.appendChild(m);
+    function closeIt(){ var f=document.getElementById('evForm'); if(!f) return;
+      var L=(document.documentElement.getAttribute('lang')||'en').slice(0,2);
+      var T={en:['Applications closed','This session took place on 11 July 2026. Want to hear about the next one? Join the newsletter below or message us.','WhatsApp us'],
+        de:['Anmeldung geschlossen','Diese Veranstaltung fand am 11. Juli 2026 statt. Sie möchten von der nächsten erfahren? Abonnieren Sie unten den Newsletter oder schreiben Sie uns.','WhatsApp schreiben'],
+        ms:['Permohonan ditutup','Sesi ini telah berlangsung pada 11 Julai 2026. Mahu tahu tentang sesi seterusnya? Langgan surat berita di bawah atau hubungi kami.','WhatsApp kami'],
+        ar:['انتهى التسجيل','أُقيمت هذه الجلسة في 11 يوليو 2026. هل تريد معرفة موعد الجلسة القادمة؟ اشترك في النشرة البريدية أدناه أو راسلنا.','راسلنا على واتساب'],
+        zh:['报名已结束','本场活动已于 2026 年 7 月 11 日举行。想了解下一场？请在下方订阅通讯或联系我们。','WhatsApp 联系我们'],
+        tr:['Başvurular kapandı','Bu oturum 11 Temmuz 2026’da yapıldı. Bir sonrakinden haberdar olmak ister misiniz? Aşağıdan bültene abone olun veya bize yazın.','WhatsApp’tan yazın']}[L]||null;
+      if(!T) T=['Applications closed','This session took place on 11 July 2026.','WhatsApp us'];
+      var d=document.createElement('div'); d.className='ev-closed';
+      d.innerHTML='<h3 style="font-size:22px;margin-bottom:8px">'+T[0]+'</h3><p style="color:var(--dim);font-size:15px;line-height:1.6;margin-bottom:18px">'+T[1]+'</p><a class="btn btn-fill" href="https://wa.me/601133262709" target="_blank" rel="noopener">'+T[2]+'</a>';
+      f.parentNode.replaceChild(d,f); var dn=document.getElementById('evDone'); if(dn) dn.remove(); }
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',closeIt); else closeIt();
+  })();
   /* ---------- newsletter signup (footer, Brevo; 2026-07-05) ---------- */
   var UC_NL_ENDPOINT=window.UC_NL_ENDPOINT||'https://214e3e8d.sibforms.com/serve/MUIFAHLZzGL3LT1x21yQlKM9GKWkHUEJ2vPga1uEIB2doKuBGr-jU48VVpkZIwYy5cGOgSFOLSQHQa8Tbtsijocq09mbXntKWSmYvhxnbuE1vYTNvUVJZDSv2rZuVUuNLjXjHJuXwk3wAkOlyNLYyfb-mrBklnYhWFJLdTeJpzkTCVeJWJwqgtL2S0WE9UWlXKB2VEw4I70kJUoHwA==';  /* Brevo: UC Newsletter list #7 */  /* set to Brevo form action URL; empty = mailto-less fallback via Formsubmit */
   function initNewsletter(){

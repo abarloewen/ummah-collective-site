@@ -98,6 +98,15 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/:path((?:de/|ms/|ar/|zh/|tr/)?founders-club\\.html)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
     }
   ],
   "rewrites": [
