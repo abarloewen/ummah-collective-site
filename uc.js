@@ -14,6 +14,11 @@
   /* 2026-12-20: Formsubmit became slow/unreliable (47-64 s, 500s). Every Formsubmit POST is now sent to our own
      lead endpoint (Supabase uc-lead): it saves the lead at once and emails info@ via Formsubmit in the background. */
   var UC_LEAD='https://bcxwrqdfebdogglkypof.supabase.co/functions/v1/uc-lead';
+  (function(){ if(!window.XMLHttpRequest) return; var oo=XMLHttpRequest.prototype.open;  /* contact.html sends its brief by XHR */
+    XMLHttpRequest.prototype.open=function(m,u){ var a=[].slice.call(arguments);
+      if(typeof u==='string'&&/^https:\/\/formsubmit\.co\//i.test(u)&&/post/i.test(m)) a[1]=UC_LEAD;
+      return oo.apply(this,a); };
+  })();
   (function(){ if(!window.fetch) return; var of=window.fetch;
     window.fetch=function(u,o){ var self=UC_SELF, args=arguments;
       try{ var u0=typeof u==='string'?u:((u&&u.url)||''), m0=(o&&o.method)||'GET';
