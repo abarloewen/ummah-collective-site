@@ -42,7 +42,9 @@ PERF=('<style>html{background:#0B0F0E;color:#F6F3EC}body{background:#0B0F0E;marg
       '<link rel="dns-prefetch" href="https://s0.wp.com">'
       '<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600&f[]=general-sans@300,400,500,600&display=swap" media="print" onload="this.media=&quot;all&quot;">'
       '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media=&quot;all&quot;">'
-      '<noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600&f[]=general-sans@300,400,500,600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>')
+      '<noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600&f[]=general-sans@300,400,500,600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>'
+      # 2026-12-20 perf: Chrome prefetches an internal page on hover / touch start, so the next page opens almost instantly
+      '<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf"}}]},"eagerness":"moderate"}]}</script>')
 LOGO='/assets/logo-white.png'
 # Shariah Compliance & Halal Consultant (photo via Drive→lh3 hotlink, added 2026-07-04)
 LAWAL_IMG='https://lh3.googleusercontent.com/d/1BpqQExtjIRQ0K2pUCsDAMehLjHKXviSH=w1000'

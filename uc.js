@@ -749,12 +749,14 @@
     if(reduce) return;
     if(noGL) return;
     try{ if(sessionStorage.getItem('uc_booted')) return; }catch(e){}
+    /* 2026-12-20 perf: homepage only (visitors landing on an article or service page from Google or an email see content at once), and shorter */
+    if(!/^\/((de|ms|ar|zh|tr)\/)?(index\.html)?$/.test(location.pathname)) return;
     var b=document.createElement('div'); b.className='boot';
     b.innerHTML='<div class="boot-in"><div class="boot-mk"></div><div class="boot-wm">Ummah&nbsp;Collective</div><div class="boot-sub">Intelligence, with integrity</div><div class="boot-bar"><i></i></div></div>';
     document.body.appendChild(b); document.body.style.overflow='hidden';
     withLottie(function(){ try{ if(b.parentNode) lottie.loadAnimation({container:b.querySelector('.boot-mk'),renderer:'svg',loop:true,autoplay:true,path:'orbit-lottie.json'}); }catch(e){} });
     var bar=b.querySelector('.boot-bar i'); setTimeout(function(){ if(bar) bar.style.width='100%'; },80);
-    setTimeout(function(){ b.classList.add('done'); document.body.style.overflow=''; try{sessionStorage.setItem('uc_booted','1');}catch(e){} setTimeout(function(){ if(b.parentNode) b.remove(); },900); },1600);
+    setTimeout(function(){ b.classList.add('done'); document.body.style.overflow=''; try{sessionStorage.setItem('uc_booted','1');}catch(e){} setTimeout(function(){ if(b.parentNode) b.remove(); },600); },800);
   }
   /* ---------- booking popup (global, injected) — 2026-11-07 rebuild: 3 steps, audit mode, localised, keyboard-safe, honest success/fail ---------- */
   var BOOKING={
