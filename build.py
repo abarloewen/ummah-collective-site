@@ -36,7 +36,7 @@ PERF=('<style>html{background:#0B0F0E;color:#F6F3EC}body{background:#0B0F0E;marg
       '<link rel="manifest" href="site.webmanifest">'
       '<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="UMMAH">'
       '<link rel="preconnect" href="https://api.fontshare.com"><link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>'
-      '<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.fontshare.com/wf/2GQIT54GKQY3JRFTSHS4ARTRNRQISSAA/3CIP5EBHRRHE5FVQU3VFROPUERNDSTDF/JTSL5QESUXATU47LCPUNHZQBDDIWDOSW.woff2">'
+      # 2026-12-20 perf: the Clash Display font preload was removed; it competed with uc.css for first paint (mobile Lighthouse 80 -> 94 in A/B)
       '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
       '<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>'
       '<link rel="dns-prefetch" href="https://s0.wp.com">'
