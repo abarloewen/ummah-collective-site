@@ -30,7 +30,8 @@ def _cdn(body):
 # Perf/SEO head block (2026-07-04): preconnect to every external origin, fonts moved
 # from uc.css @import (render-blocking chain) to <link> here, social card og-image-2026.png.
 PERF=('<style>html{background:#0B0F0E;color:#F6F3EC}body{background:#0B0F0E;margin:0}</style>'
-      '<script async src="https://www.googletagmanager.com/gtag/js?id=G-HWF39V3XM0"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'consent\',\'default\',{ad_storage:\'denied\',ad_user_data:\'denied\',ad_personalization:\'denied\',analytics_storage:\'granted\'});gtag(\'consent\',\'default\',{analytics_storage:\'denied\',region:[\'AT\',\'BE\',\'BG\',\'HR\',\'CY\',\'CZ\',\'DK\',\'EE\',\'FI\',\'FR\',\'DE\',\'GR\',\'HU\',\'IE\',\'IT\',\'LV\',\'LT\',\'LU\',\'MT\',\'NL\',\'PL\',\'PT\',\'RO\',\'SK\',\'SI\',\'ES\',\'SE\',\'IS\',\'LI\',\'NO\',\'GB\',\'CH\']});try{var _uc=localStorage.getItem(\'uc_consent\');if(_uc===\'granted\'||_uc===\'denied\')gtag(\'consent\',\'update\',{analytics_storage:_uc})}catch(e){}gtag(\'js\',new Date());gtag(\'config\',\'G-HWF39V3XM0\');</script>'
+      # 2026-12-20 perf: gtag.js (~530 ms main-thread on mobile) loads on first scroll/tap/key or 3.5 s after load; dataLayer/consent below run at once, so no hit is lost
+      '<script>(function(){var ev=["scroll","pointerdown","keydown","touchstart","mousemove"],done=0;function go(){if(done)return;done=1;ev.forEach(function(e){removeEventListener(e,go,true)});var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-HWF39V3XM0";document.head.appendChild(s)}ev.forEach(function(e){addEventListener(e,go,{passive:true,capture:true})});addEventListener("load",function(){setTimeout(go,3500)})})();</script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'consent\',\'default\',{ad_storage:\'denied\',ad_user_data:\'denied\',ad_personalization:\'denied\',analytics_storage:\'granted\'});gtag(\'consent\',\'default\',{analytics_storage:\'denied\',region:[\'AT\',\'BE\',\'BG\',\'HR\',\'CY\',\'CZ\',\'DK\',\'EE\',\'FI\',\'FR\',\'DE\',\'GR\',\'HU\',\'IE\',\'IT\',\'LV\',\'LT\',\'LU\',\'MT\',\'NL\',\'PL\',\'PT\',\'RO\',\'SK\',\'SI\',\'ES\',\'SE\',\'IS\',\'LI\',\'NO\',\'GB\',\'CH\']});try{var _uc=localStorage.getItem(\'uc_consent\');if(_uc===\'granted\'||_uc===\'denied\')gtag(\'consent\',\'update\',{analytics_storage:_uc})}catch(e){}gtag(\'js\',new Date());gtag(\'config\',\'G-HWF39V3XM0\');</script>'
       '<meta name="theme-color" content="#0B0F0E">'
       '<link rel="manifest" href="site.webmanifest">'
       '<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="UMMAH">'
@@ -40,8 +41,8 @@ PERF=('<style>html{background:#0B0F0E;color:#F6F3EC}body{background:#0B0F0E;marg
       '<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>'
       '<link rel="dns-prefetch" href="https://s0.wp.com">'
       '<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600&f[]=general-sans@300,400,500,600&display=swap" media="print" onload="this.media=&quot;all&quot;">'
-      '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Arabic:wght@300;400;600&family=Noto+Sans+SC:wght@300;400;600&display=swap" media="print" onload="this.media=&quot;all&quot;">'
-      '<noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600&f[]=general-sans@300,400,500,600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Arabic:wght@300;400;600&family=Noto+Sans+SC:wght@300;400;600&display=swap"></noscript>')
+      '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media=&quot;all&quot;">'
+      '<noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600&f[]=general-sans@300,400,500,600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>')
 LOGO='/assets/logo-white.png'
 # Shariah Compliance & Halal Consultant (photo via Drive→lh3 hotlink, added 2026-07-04)
 LAWAL_IMG='https://lh3.googleusercontent.com/d/1BpqQExtjIRQ0K2pUCsDAMehLjHKXviSH=w1000'
@@ -3260,6 +3261,8 @@ def localize(pages):
             # lang + locale + canonical/og
             h=h.replace('<html lang="en" dir="ltr"','<html lang="'+l+'" dir="'+('rtl' if l=='ar' else 'ltr')+'"',1)
             if l=='ar': h=h.replace('<body data-aurora=','<body dir="rtl" data-aurora=',1)
+            # 2026-12-20 perf: the Noto Arabic / SC font CSS (~94 KB gzipped) is loaded only on the ar / zh trees
+            if l in ('ar','zh'): h=h.replace('family=IBM+Plex+Mono:wght@400;500&display=swap','family=IBM+Plex+Mono:wght@400;500&family='+('Noto+Sans+Arabic' if l=='ar' else 'Noto+Sans+SC')+':wght@300;400;600&display=swap')
             h=h.replace('content="en_US"','content="'+OGLOC[l]+'"',1)
             h=h.replace(f'rel="canonical" href="{SITE}/{path}"',f'rel="canonical" href="{SITE}/{l}/{path}"',1)
             h=h.replace(f'property="og:url" content="{SITE}/{path}"',f'property="og:url" content="{SITE}/{l}/{path}"',1)
