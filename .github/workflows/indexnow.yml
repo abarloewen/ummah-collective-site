@@ -1,0 +1,42 @@
+# Notify IndexNow (Bing, Yandex, Seznam, Naver; Bing feeds ChatGPT/Copilot search) about pages changed in each push to main.
+# Added 2026-12-20. Key file: /a7f3c1e94b2d48f0a6e5b8c3d1f70925.txt
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'sitemap.xml', 'llms.txt', 'llms-full.txt']
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Wait for the Vercel deploy
+        run: sleep 120
+      - name: Submit changed URLs
+        run: |
+          python3 - <<'EOF'
+          import json, subprocess, urllib.request
+          files = subprocess.run(['git', 'diff', '--name-only', '--diff-filter=AM', 'HEAD~1', 'HEAD'], capture_output=True, text=True).stdout.split()
+          sm = open('sitemap.xml', encoding='utf-8').read()
+          base = 'https://ummah-collective.com/'
+          urls = []
+          for f in files:
+              if f in ('llms.txt', 'llms-full.txt'):
+                  urls.append(base + f); continue
+              if not f.endswith('.html'): continue
+              u = base + (f[:-len('index.html')] if f.endswith('index.html') else f)
+              if '<loc>' + u + '</loc>' in sm: urls.append(u)
+          urls = sorted(set(urls))[:10000]
+          print(len(urls), 'URLs')
+          if not urls: raise SystemExit(0)
+          body = json.dumps({'host': 'ummah-collective.com', 'key': 'a7f3c1e94b2d48f0a6e5b8c3d1f70925',
+                             'keyLocation': base + 'a7f3c1e94b2d48f0a6e5b8c3d1f70925.txt', 'urlList': urls}).encode()
+          for ep in ('https://api.indexnow.org/indexnow', 'https://www.bing.com/indexnow'):
+              req = urllib.request.Request(ep, data=body, headers={'Content-Type': 'application/json; charset=utf-8'})
+              try:
+                  print(ep, urllib.request.urlopen(req, timeout=30).status)
+              except Exception as e:
+                  print(ep, 'error', e)
+          EOF
