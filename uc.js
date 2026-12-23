@@ -260,7 +260,12 @@
     col.appendChild(w);
     var f=w.querySelector('form'),msg=w.querySelector('.nlf-msg');
     f.addEventListener('submit',function(e){e.preventDefault();
-      var em=f.querySelector('input').value.trim(); if(!em||em.indexOf('@')<0) return;
+      var inp=f.querySelector('input'),em=inp.value.trim();
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em)){ /* 2026-12-24: say what is wrong instead of ignoring the click */
+        msg.hidden=false;msg.setAttribute('role','alert');inp.setAttribute('aria-invalid','true');
+        msg.textContent={en:'Please enter a valid email address.',de:'Bitte eine gültige E-Mail-Adresse eingeben.',ms:'Sila masukkan alamat e-mel yang sah.',ar:'يرجى إدخال بريد إلكتروني صحيح.',zh:'请输入有效的电子邮箱。',tr:'Lütfen geçerli bir e-posta adresi girin.'}[L]||'Please enter a valid email address.';
+        inp.focus();return;}
+      inp.removeAttribute('aria-invalid');msg.hidden=true;
       var done=function(ok){msg.hidden=false;msg.textContent=ok?T.ok:T.err;if(ok){f.hidden=true;ucEv('sign_up',{method:'newsletter'});}};
       if(UC_NL_ENDPOINT){
         var fd=new FormData(); fd.append('EMAIL',em); fd.append('email',em); fd.append('locale',L);

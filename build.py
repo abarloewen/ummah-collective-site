@@ -3350,6 +3350,9 @@ def localize(pages):
                 v=cd.get(k)
                 return '<'+tag+attrs+'>'+(v if v else inner)+'</'+tag+'>' 
             h=_re.sub(r'<(\w+)([^>]*data-i18n="\w+"[^>]*)>(.*?)</\1>',_rep,h,flags=_re.S)
+            # 2026-12-24: headlines with line breaks/emphasis are translated whole (i18n_heads.py), before the text-node pass
+            import i18n_heads as _ih
+            h=_ih.apply(h,l)
             # free-text replacement (text nodes; whitespace- and entity-tolerant, 2026-07-05)
             import html as _htmlmod
             def _txrep(m4):

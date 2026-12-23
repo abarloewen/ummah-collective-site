@@ -2,6 +2,7 @@
 build.py
 i18n_data.py
 case_logsco.py
+i18n_heads.py
 seo_overrides.json
 tools/
 __pycache__/
