@@ -107,6 +107,15 @@
           "value": "noindex, follow"
         }
       ]
+    },
+    {
+      "source": "/:path(arju-thumb|liquid-preview)\\.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ],
   "rewrites": [

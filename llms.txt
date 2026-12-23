@@ -41,3 +41,4 @@ Ummah Collective Sdn. Bhd. is a boutique studio, not a large agency. It designs 
 - [Company profile PDF](https://ummah-collective.com/profile.pdf)
 - [Book a call](https://ummah-collective.com/booking.html)
 - [Free AI audit: instant website score](https://ummah-collective.com/audit.html)
+- [Full text of the case study and all Insights articles](https://ummah-collective.com/llms-full.txt): one plain-text file for assistants.
