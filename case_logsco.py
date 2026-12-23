@@ -26,9 +26,11 @@ def _row(a,b):
     return ('<section style="padding-top:0"><div class="wrap"><div class="grid g2" style="align-items:center;gap:32px">\n  '+a+'\n  '+b+'\n</div></div></section>\n')
 
 def main():
-    im='<img class="sa-img" src="/assets/work/logsco-scroll.webp'+V+'" alt="%s" width="1120" height="4806" loading="lazy" decoding="async">'
+    _a='/assets/work/logsco-scroll.webp'+V
+    def im(alt,rest):  # phones load the 640 px version
+        return ('<img class="sa-img" src="'+_a+'" srcset="/assets/work/logsco-scroll-640.webp'+V+' 640w, '+_a+' 1120w" sizes="(max-width:700px) 240px, 1100px" alt="'+alt+'" width="1120" height="4806" '+rest+'>')
     show=('<section style="padding-top:10px"><div class="wrap"><div class="site-anim reveal"><div class="site-bar"><i></i><i></i><i></i><span class="site-url">logsco-agritech.com</span></div>'
-      '<div class="site-view"><div class="site-track">'+(im%'Logsco Agri Technology homepage')+(im%'')+'</div></div></div>'
+      '<div class="site-view"><div class="site-track">'+im('Logsco Agri Technology homepage','fetchpriority="high"')+im('','loading="lazy" decoding="async"')+'</div></div></div>'
       '<div class="site-cap mono reveal">A scroll through the site we built &middot; <a href="'+URL+'" target="_blank" rel="noopener">visit logsco-agritech.com &rarr;</a></div></div></section>\n')
     company=_row(_txt("The company","One pineapple value chain, from field to can.",
         "Logsco Agri Technology supplies, installs and services post-harvest machinery for Malaysia&rsquo;s pineapple growers. Its two main products are the Reemoon sorting and grading line for packhouses and the Zummo Isla cutting machine for shops, hotels and juice bars, alongside an estate in Pontian, Johor and a beverage division. Each audience buys differently, so the website had to speak to estate managers, procurement teams and retailers without confusing any of them."),
