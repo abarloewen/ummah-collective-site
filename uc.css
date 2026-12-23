@@ -1624,3 +1624,14 @@ svg[data-word],svg[data-word] text{direction:ltr;unicode-bidi:isolate}
 .pc-basira .pc-logo.word svg{height:19px}
 .prodshow{grid-template-columns:repeat(3,1fr)}
 @media(max-width:1080px){.prodshow{grid-template-columns:1fr}}
+
+/* 2026-12-24: two-line project names no longer collide with the category label */
+.tile .nm{font-size:clamp(18px,1.65vw,26px);line-height:1.06}
+.tile .ph{height:52%}
+.wcar>.tile .nm{font-size:clamp(18px,1.6vw,22px)}
+/* 2026-12-24: Arabic headings: room for diacritics, joined letters */
+html[lang=ar] body *{letter-spacing:0!important}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{font-family:'Clash Display','Noto Sans Arabic',sans-serif;line-height:1.3}
+html[lang=ar] .cta-meta b{unicode-bidi:plaintext}
+html[lang=ar] .stat .n{direction:ltr;text-align:right}
+html[lang=ar] .cta h2,html[lang=ar] .big2{font-size:clamp(38px,8vw,112px);line-height:1.25}

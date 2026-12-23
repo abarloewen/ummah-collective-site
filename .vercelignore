@@ -1,6 +1,7 @@
 # Source files for the generator; not part of the public site
 build.py
 i18n_data.py
+case_logsco.py
 seo_overrides.json
 tools/
 __pycache__/

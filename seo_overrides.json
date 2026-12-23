@@ -1977,5 +1977,25 @@
 "ar/article-cold-email-malaysia-b2b.html": {
 "title": "البريد الإلكتروني البارد للشركات في ماليزيا دون رسائل مزعجة",
 "description": "البريد الإلكتروني البارد للشركات في ماليزيا: إعداد SPF وDKIM وDMARC، وبناء القوائم، والتزامات PDPA، وإيقاع المتابعة، ومتى تنتقل إلى واتساب."
+},
+"de/project-logsco.html": {
+"description": "Wie wir logsco-agritech.com gebaut haben: 86 Seiten auf Englisch und Malaiisch, die Ananasmaschinen verständlich erklären, mit Tools für Käufer und SEO.",
+"title": "Logsco Agri Technology — zweisprachige Agrartechnik-Website"
+},
+"ms/project-logsco.html": {
+"description": "Bagaimana kami mereka bentuk logsco-agritech.com: 86 halaman Bahasa Inggeris dan Melayu tentang jentera nanas, dengan alatan untuk pembeli dan SEO.",
+"title": "Logsco Agri Technology — Laman Web Agritek Dwibahasa"
+},
+"ar/project-logsco.html": {
+"description": "كيف صممنا وبنينا logsco-agritech.com: موقع من 86 صفحة بالإنجليزية والملايوية يشرح آلات الأناناس، مع أدوات للمشترين وتهيئة لمحركات البحث.",
+"title": "Logsco Agri Technology — موقع تقنية زراعية بلغتين"
+},
+"zh/project-logsco.html": {
+"description": "我们如何设计并打造 logsco-agritech.com：86 页英语与马来语网站，清楚讲解黄梨处理设备，并内置买家工具与 SEO。",
+"title": "Logsco Agri Technology — 双语农业科技网站案例"
+},
+"tr/project-logsco.html": {
+"description": "logsco-agritech.com'u nasıl tasarlayıp kurduk: ananas makinelerini anlatan, alıcı araçları ve SEO içeren İngilizce ve Malayca 86 sayfalık site.",
+"title": "Logsco Agri Technology — İki Dilli Tarım Teknolojisi Sitesi"
 }
 }

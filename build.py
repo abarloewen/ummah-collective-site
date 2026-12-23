@@ -648,6 +648,7 @@ def service_page(slug,num,title,eyebrow,intro,deliver,outcomes,tools,imgid):
 RU='https://ummah-collective.com/wp-content/uploads/'
 PROJECTS=[
  ("anaaka","ANAAKA","Brand &middot; Commerce &middot; Market Entry","2023&ndash;24","Halal skincare built from zero Malaysian presence to category leader.",["Full ecosystem: brand, store, tracking","18.45% revenue from organic search","Flagship store @ TRX, Kuala Lumpur"],"https://anaaka.com.my","/assets/anaaka-portfolio.png"),
+ ("logsco","Logsco Agri Technology","Agritech &middot; Web &amp; SEO","2026","An 86-page English and Malay website that makes pineapple grading lines and cutting machines easy to understand, and easy to find.",["86 pages &middot; EN and BM","Interactive line + sizing tool","Live at logsco-agritech.com"],"https://logsco-agritech.com","/assets/work/logsco.jpg?v=20261224"),
  ("matchakoeln","Matcha Köln","Web &middot; 7 Languages","2026","Premium multilingual redesign with a booking wizard.",["7 languages incl. AR-RTL","Booking wizard + commerce","Cinematic premium build"],"https://matchakoeln.de",U("1536256263959-770b48d82b0a")),
  ("arju","ARJU","Platform &middot; Learning","2026","A Netflix-style Islamic learning platform with strategy blueprint.",["10-page multilingual prototype","Course + creator architecture","Strategy blueprint"],None,U("1769428197774-2dfdffe4a723")),
  ("almaruf","Almaruf Maid","Web &middot; CRM &middot; Malaysia","2026","Website rebuild in four languages + custom CRM for Kuala Lumpur's trusted maid agency.",["7 pages &middot; 4 languages","Custom CRM built for the business","Staged on Vercel"],"https://almaruf-maid.vercel.app",U("1581578731548-c64695cc6952")),
@@ -664,7 +665,7 @@ PROJECTS=[
 ]
 # Work-grid display order (Attila 2026-07-04): most impressive first — verified results &
 # scale open, prototypes later, heritage closes. Edit THIS list to reorder; tuples stay put.
-_ORDER=['anaaka','shoraka','noonos','eurogida','jugendberufsagentur','matchakoeln','optima',
+_ORDER=['anaaka','shoraka','logsco','noonos','eurogida','jugendberufsagentur','matchakoeln','optima',
  'kamar-halal','faircharity','b-plus-ag','arju','asyraf-takaful',
  'almaruf','ar-city-media']
 PROJECTS=sorted(PROJECTS,key=lambda p:_ORDER.index(p[0]) if p[0] in _ORDER else 99)
@@ -1352,6 +1353,10 @@ def project_page(s,n,c,y,b,scope,url,im):
 {nextnav}
 '''+cta('Want a system<br>like <em>this?</em>')
         return page("project-dig-it-company.html","Dig it! Company — Feldplan Redesign, Trilingual | Ummah Collective","How we redesigned Dig it! Company, a Bavarian field-archaeology firm: a survey-blueprint design system, trilingual DE/EN/AR with RTL, 70-project archive.",body,aurora="work",ld=_ld({"@context":"https://schema.org","@type":"CreativeWork","name":"Dig it! Company — Feldplan Website Redesign","about":"Survey-blueprint trilingual website redesign for a Bavarian field-archaeology firm","creator":{"@id":SITE+"/#org"},"url":SITE+"/project-dig-it-company.html"}))
+    if s=='logsco':  # 2026-12-24: body lives in case_logsco.py
+        import case_logsco as _cl
+        body=phero(crumb,f"Case / {c}",n,_cl.INTRO)+_cl.main()+nextnav+'\n'+cta('Want a site<br>like <em>this?</em>')
+        return page("project-logsco.html",_cl.TITLE,_cl.DESC,body,aurora="work",ld=_ld(dict(_cl.LD,creator={"@id":SITE+"/#org"},url=SITE+"/project-logsco.html")))
     if s=='shoraka':
         SKURL='https://shorakagroup.com'
         _hero=('<div class="sk-hero"><i class="sk-hex h1x"></i><i class="sk-hex h2x"></i><div class="sk-hl">'
@@ -2723,7 +2728,7 @@ def article_page(slug,cat,date,title,lede,imgid,blocks):
 def home():
     pil=[("01","AI Agents","Agents that sell, support and run your back office, 24/7.","ai-agents"),("02","Custom CRM &amp; Systems","CRMs and internal systems built around how you sell.","noon-os"),("03","Web &amp; Apps","Premium sites, platforms and custom software.","web-design"),("04","Growth","Lead gen, SEO &amp; content, paid media and strategy.","lead-generation")]
     idx="".join(f'<a class="idx-row" href="{_href(s)}"><span class="no">{n}</span><span class="ti">{t}</span><span class="de">{d}</span><span class="go">&rarr;</span></a>' for n,t,d,s in pil)
-    _fsl=['anaaka','shoraka','eurogida','jugendberufsagentur','optima','kamar-halal','matchakoeln']
+    _fsl=['anaaka','shoraka','logsco','eurogida','jugendberufsagentur','optima','kamar-halal','matchakoeln']
     _pm={p[0]:p for p in PROJECTS}
     feat=[_pm[s] for s in _fsl if s in _pm]
     tiles="".join(_tile(s,n,c,y,b,im) for s,n,c,y,b,sc,url,im in feat)
@@ -3493,8 +3498,19 @@ def main():
     urls.append(SITE+"/audit.html")  # 2026-11-07 (M6): hand-written, EN only, now indexable
     _lm={"article-"+a[0]+".html":str(ARTICLE_UPDATED.get(a[0],a[2])) for a in ARTICLES}
     _lm["insights.html"]=max(_lm.values())
+    # 2026-12-24: every other page keeps the date it already has in sitemap.xml, and moves to today only
+    # when this build changed the file (compared with the last commit).
+    import subprocess as _sp, datetime as _dt
+    _smp=os.path.join(OUT,"sitemap.xml"); _prev={}; _chg=set()
+    if os.path.exists(_smp): _prev=dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>",open(_smp,encoding="utf-8").read()))
+    try: _chg={x[3:].strip().strip('"') for x in _sp.run(["git","status","--porcelain","--untracked-files=all"],cwd=OUT,capture_output=True,text=True,check=True).stdout.splitlines()}
+    except Exception: pass
+    _today=(_dt.datetime.utcnow()+_dt.timedelta(hours=8)).date().isoformat()
     def _lmod(u):
         d=_lm.get(u.rsplit("/",1)[-1])
+        if not d:
+            rel=u[len(SITE)+1:]; rel=rel+"index.html" if rel=="" or rel.endswith("/") else rel
+            d=_today if rel in _chg else _prev.get(u,_today)
         return '<lastmod>'+d+'</lastmod>' if d else ''
     sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('  <url><loc>'+u+'</loc>'+_lmod(u)+'</url>\n' for u in urls)+'</urlset>\n'
     open(os.path.join(OUT,"sitemap.xml"),"w",encoding="utf-8").write(sm)
