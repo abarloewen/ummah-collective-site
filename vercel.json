@@ -537,6 +537,56 @@
       "source": "/services/:slug/",
       "destination": "/services.html",
       "permanent": true
+    },
+    {
+      "source": "/:lang(ar|de|ms|tr|zh)/market-entry.html",
+      "destination": "/:lang/service-branding.html",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(ar|de|ms|tr|zh)/service-content-marketing.html",
+      "destination": "/:lang/service-seo-content.html",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(ar|de|ms|tr|zh)/service-digital-advertising.html",
+      "destination": "/:lang/service-lead-generation.html",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(ar|de|ms|tr|zh)/service-digital-marketing.html",
+      "destination": "/:lang/service-lead-generation.html",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(ar|de|ms|tr|zh)/service-digital-strategies.html",
+      "destination": "/:lang/service-branding.html",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(ar|de|ms|tr|zh)/service-graphic-design.html",
+      "destination": "/:lang/service-social-media-automation.html",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(ar|de|ms|tr|zh)/service-marketing-ads.html",
+      "destination": "/:lang/service-lead-generation.html",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(ar|de|ms|tr|zh)/service-social-media.html",
+      "destination": "/:lang/service-social-media-automation.html",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(ar|de|ms|tr|zh)/service-strategy-market-entry.html",
+      "destination": "/:lang/service-branding.html",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(ar|de|ms|tr|zh)/service-strategy.html",
+      "destination": "/:lang/service-branding.html",
+      "permanent": true
     }
   ]
 }
