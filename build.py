@@ -955,7 +955,7 @@ def project_page(s,n,c,y,b,scope,url,im):
         _bands=_hero+_award+_grid+_life
         _showcase=('<section style="padding-top:10px"><div class="wrap"><div class="site-anim reveal"><div class="site-bar"><i></i><i></i><i></i><span class="site-url">anaaka.com.my</span></div><div class="site-view"><div class="site-track">'+_bands+_bands+'</div></div></div><div class="site-cap mono reveal">A live scroll of the store we built &middot; <a href="https://anaaka.com.my" target="_blank" rel="noopener">visit anaaka.com.my &rarr;</a></div></div></section>')
         herosec=('<section style="padding-top:10px"><div class="wrap"><img class="pimg reveal" src="'+GIF+'" alt="anaaka.com.my" loading="eager"></div></section>') if GIF else _showcase
-        SEIBU='https://lh3.googleusercontent.com/d/1_mAKHo5dU3Hp3J5heN8PQDl3T24K6OKg=w1000'  # SEIBU/TRX store photo (Attila's Drive, via Google CDN)
+        SEIBU='/assets/work/anaaka-trx.jpg'  # SEIBU/TRX store photo (self-hosted since 2026-12-25)
         store_img=(f'<img class="pimg reveal" src="{SEIBU}" alt="ANAAKA flagship at SEIBU, TRX Mall, Kuala Lumpur" loading="lazy">') if SEIBU else ''
         res=[("10,446","Sessions"),("8,244","Users"),("18.45%","Revenue from organic search"),("6,432","Instagram followers during the engagement")]
         rcells="".join('<div class="stat"><div class="n">'+v+'</div><div class="k">'+k+'</div></div>' for v,k in res)
@@ -1149,8 +1149,8 @@ def project_page(s,n,c,y,b,scope,url,im):
         return page("project-arju.html","ARJU — Islamic Learning Platform (Concept) | Ummah Collective","How Ummah Collective designed and prototyped ARJU, a premium Netflix-style Islamic learning platform powered by Imam Maged Al-Berlini — brand, product and strategy.",body,aurora="work",ld=_ld({"@context":"https://schema.org","@type":"CreativeWork","name":"ARJU — Islamic Learning Platform (Concept & Prototype)","about":"Brand, product design and prototype for ARJU, a premium Islamic learning platform","creator":{"@id":SITE+"/#org"},"url":SITE+"/project-arju.html"}))
     if s=='almaruf':
         AMURL='https://almaruf-maid.vercel.app'
-        AMW='https://almarufmaid.com/wp-content/uploads/2025/10/'
-        _hero=('<div class="am-hero" style="background-image:linear-gradient(100deg,rgba(10,37,64,.94) 34%,rgba(4,92,180,.55) 62%,rgba(10,37,64,.18)),url('+AMW+'ChatGPT-Image-Oct-19-2025-11_02_08-PM.png)">'
+        AMW='https://almarufmaid.com/wp-content/uploads/2025/10/'  # 2026-12-25: hero and about photos are self-hosted now (this host fails now and then and sent 1 MB files)
+        _hero=('<div class="am-hero" style="background-image:linear-gradient(100deg,rgba(10,37,64,.94) 34%,rgba(4,92,180,.55) 62%,rgba(10,37,64,.18)),url(/assets/work/almaruf-hero.jpg)">'
           '<span class="am-badge">MALAYSIA&ndash;INDONESIA MAID AGENCY</span>'
           '<div class="am-h1">The Most <em>Trusted</em><br>Maid Agency in Malaysia</div>'
           '<div class="am-sub">Caring, reliable helpers &mdash; carefully selected, fully documented, and trained to serve your family with respect and integrity.</div>'
@@ -1182,7 +1182,7 @@ def project_page(s,n,c,y,b,scope,url,im):
     <h2 style="margin-top:10px">Trust is<br>the product.</h2>
     <p style="color:var(--dim);margin-top:14px"><strong>Almaruf Maid Agency</strong> places carefully selected, fully documented helpers with Malaysian families &mdash; <strong>3,000+ families over 10+ years</strong>, licensed by JTKSM, JIM and KBRI, and led by director <strong>Puan Zunainah Mohammed</strong>. In this industry, trust is everything &mdash; and their old website carried none of it. Our brief: a digital home that earns a family&rsquo;s confidence before the first phone call.</p>
   </div>
-  <img class="pimg reveal" src="{AMW}About-Alameen-Maid-1.png" alt="Almaruf Maid Agency &mdash; Kuala Lumpur" loading="lazy">
+  <img class="pimg reveal" src="/assets/work/almaruf-about.jpg" alt="Almaruf Maid Agency &mdash; Kuala Lumpur" loading="lazy">
 </div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="grid g2" style="align-items:start;gap:26px">
   <img class="pimg reveal" src="{_cleanshot}" alt="Almaruf Cleaning &mdash; the Shariah-conscious cleaning sub-brand" loading="lazy">
