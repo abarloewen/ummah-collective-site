@@ -1653,7 +1653,7 @@ h1,h2,h3{text-wrap:balance}
 .cursor[style*="left: 0px; top: 0px"],.cursor-ring[style*="left: 0px; top: 0px"]{opacity:0}
 /* demo panels: board, record and workflow content touched the panel border */
 .lpanel>.crmc,.lpanel>.crmkb,.lpanel>.flow-steps{margin:14px 18px 18px}
-.demo .lpanel>.flow-steps,.lpanel>.flow-steps.flow-steps{margin-top:16px}
+.lpanel>.flow-steps{margin-top:16px!important}
 .kbmove{background:linear-gradient(135deg,rgba(22,209,150,.24),rgba(22,209,150,.06)),#07100d}
 /* team of seven and facts of seven: 4 + 3 instead of a single card left over */
 @media(min-width:1100px){.grid.g3:has(>.card>.tphoto){grid-template-columns:repeat(4,1fr)}.facts{grid-template-columns:repeat(4,1fr)}}
