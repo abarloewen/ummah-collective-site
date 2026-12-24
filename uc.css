@@ -1,7 +1,15 @@
 /* ============================================================
    UMMAH COLLECTIVE — Aurora site system (themeable, conversion, RTL)
    ============================================================ */
-/* fonts now loaded via <link> in the head with preconnect (2026-07-04 perf pass) — @imports removed */
+/* 2026-12-25: brand fonts are self-hosted. Fontshare now answers only the first family of a combined request, so General Sans
+   had silently stopped loading. These rules come after the head links and win, so the site no longer depends on that service. */
+@font-face{font-family:'General Sans';font-style:normal;font-weight:300;font-display:swap;src:url('/assets/fonts/GeneralSans-300.woff2') format('woff2')}
+@font-face{font-family:'General Sans';font-style:normal;font-weight:400;font-display:swap;src:url('/assets/fonts/GeneralSans-400.woff2') format('woff2')}
+@font-face{font-family:'General Sans';font-style:normal;font-weight:500;font-display:swap;src:url('/assets/fonts/GeneralSans-500.woff2') format('woff2')}
+@font-face{font-family:'General Sans';font-style:normal;font-weight:600 800;font-display:swap;src:url('/assets/fonts/GeneralSans-600.woff2') format('woff2')}
+@font-face{font-family:'Clash Display';font-style:normal;font-weight:400;font-display:swap;src:url('/assets/fonts/ClashDisplay-400.woff2') format('woff2')}
+@font-face{font-family:'Clash Display';font-style:normal;font-weight:500;font-display:swap;src:url('/assets/fonts/ClashDisplay-500.woff2') format('woff2')}
+@font-face{font-family:'Clash Display';font-style:normal;font-weight:600 800;font-display:swap;src:url('/assets/fonts/ClashDisplay-600.woff2') format('woff2')}
 
 :root{
   --bg:#040605; --bone:#F1F5EF; --dim:rgba(241,245,239,.86); --dim2:rgba(241,245,239,.68); /* 2026-11-07 M19: AA over the live aurora */
@@ -1635,3 +1643,23 @@ html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{font-family:'Clash Display','
 html[lang=ar] .cta-meta b{unicode-bidi:plaintext}
 html[lang=ar] .stat .n{direction:ltr;text-align:right}
 html[lang=ar] .cta h2,html[lang=ar] .big2{font-size:clamp(38px,8vw,112px);line-height:1.25}
+
+/* ---------- 2026-12-25 brand polish ---------- */
+h1,h2,h3{text-wrap:balance}
+.card p,.lead,.de{text-wrap:pretty}
+/* menu: "Work" sat 2px higher than its neighbours (inline vs flex item) */
+.has-mega>a,.has-sub>a{display:block}
+/* custom cursor stays hidden until the pointer really moves (it used to wait in the top-left corner) */
+.cursor[style*="left: 0px; top: 0px"],.cursor-ring[style*="left: 0px; top: 0px"]{opacity:0}
+/* demo panels: board, record and workflow content touched the panel border */
+.lpanel>.crmc,.lpanel>.crmkb,.lpanel>.flow-steps{margin:14px 18px 18px}
+.demo .lpanel>.flow-steps,.lpanel>.flow-steps.flow-steps{margin-top:16px}
+.kbmove{background:linear-gradient(135deg,rgba(22,209,150,.24),rgba(22,209,150,.06)),#07100d}
+/* team of seven and facts of seven: 4 + 3 instead of a single card left over */
+@media(min-width:1100px){.grid.g3:has(>.card>.tphoto){grid-template-columns:repeat(4,1fr)}.facts{grid-template-columns:repeat(4,1fr)}}
+/* phones: long German, Malay and Turkish words pushed the closing headline and the demo panels off the right edge */
+.cta>*,.demo,.demo>*{min-width:0;max-width:100%}
+.cta h2{overflow-wrap:break-word}
+@media(max-width:700px){html[lang=de] .cta h2,html[lang=tr] .cta h2{font-size:clamp(33px,11vw,56px)}html[lang=ms] .cta h2{font-size:clamp(31px,10vw,52px)}}
+/* very small phones (360 px and below): demo figures, board columns and counters stay inside their boxes */
+@media(max-width:400px){.lp-kpis{gap:7px}.lp-kpi{padding:10px 8px;min-width:0}.lp-kpi .v{font-size:17px}.lp-kpi .k{letter-spacing:.04em;overflow-wrap:anywhere}.svc-n{font-size:20px;overflow-wrap:anywhere}.svc-l{overflow-wrap:anywhere}.kbcols{gap:5px}.kbcol{min-width:0;padding:8px 4px}.kbcard,.kbmove{padding:7px 5px}.kbh,.kbcard b,.kbcard span,.kbmove b,.kbmove span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}

@@ -29,25 +29,24 @@ def _cdn(body):
     return CDN
 # Perf/SEO head block (2026-07-04): preconnect to every external origin, fonts moved
 # from uc.css @import (render-blocking chain) to <link> here, social card og-image-2026.png.
-PERF=('<style>html{background:#0B0F0E;color:#F6F3EC}body{background:#0B0F0E;margin:0}</style>'
+PERF=('<style>html{background:#040605;color:#F1F5EF}body{background:#040605;margin:0}</style>'
       # 2026-12-20 perf: gtag.js (~530 ms main-thread on mobile) loads on first scroll/tap/key or 6 s after load; dataLayer/consent below run at once, so no hit is lost
       '<script>(function(){var ev=["scroll","pointerdown","keydown","touchstart","mousemove"],done=0;function go(){if(done)return;done=1;ev.forEach(function(e){removeEventListener(e,go,true)});var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-HWF39V3XM0";document.head.appendChild(s)}ev.forEach(function(e){addEventListener(e,go,{passive:true,capture:true})});addEventListener("load",function(){setTimeout(go,6000)})})();</script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'consent\',\'default\',{ad_storage:\'denied\',ad_user_data:\'denied\',ad_personalization:\'denied\',analytics_storage:\'granted\'});gtag(\'consent\',\'default\',{analytics_storage:\'denied\',region:[\'AT\',\'BE\',\'BG\',\'HR\',\'CY\',\'CZ\',\'DK\',\'EE\',\'FI\',\'FR\',\'DE\',\'GR\',\'HU\',\'IE\',\'IT\',\'LV\',\'LT\',\'LU\',\'MT\',\'NL\',\'PL\',\'PT\',\'RO\',\'SK\',\'SI\',\'ES\',\'SE\',\'IS\',\'LI\',\'NO\',\'GB\',\'CH\']});try{var _uc=localStorage.getItem(\'uc_consent\');if(_uc===\'granted\'||_uc===\'denied\')gtag(\'consent\',\'update\',{analytics_storage:_uc})}catch(e){}gtag(\'js\',new Date());gtag(\'config\',\'G-HWF39V3XM0\');</script>'
-      '<meta name="theme-color" content="#0B0F0E">'
+      '<meta name="theme-color" content="#040605">'
       '<link rel="manifest" href="site.webmanifest">'
       '<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="UMMAH">'
-      '<link rel="preconnect" href="https://api.fontshare.com"><link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>'
+      # 2026-12-25: Clash Display and General Sans are self-hosted (@font-face in uc.css, files in /assets/fonts); Fontshare is no longer used
       # 2026-12-20 perf: the Clash Display font preload was removed; it competed with uc.css for first paint (mobile Lighthouse 80 -> 94 in A/B)
       '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
       '<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>'
       '<link rel="dns-prefetch" href="https://s0.wp.com">'
-      '<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600&f[]=general-sans@300,400,500,600&display=swap" media="print" onload="this.media=&quot;all&quot;">'
       '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media=&quot;all&quot;">'
-      '<noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600&f[]=general-sans@300,400,500,600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>'
+      '<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>'
       # 2026-12-20 perf: Chrome prefetches an internal page on hover / touch start, so the next page opens almost instantly
       '<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf"}}]},"eagerness":"moderate"}]}</script>')
 LOGO='/assets/logo-white.png'
-# Shariah Compliance & Halal Consultant (photo via Drive→lh3 hotlink, added 2026-07-04)
-LAWAL_IMG='https://lh3.googleusercontent.com/d/1BpqQExtjIRQ0K2pUCsDAMehLjHKXviSH=w1000'
+# Shariah Compliance & Halal Consultant (photo self-hosted since 2026-12-25)
+LAWAL_IMG='/assets/team-lawal.jpg'
 LAWAL_BIO=('Trained in Islamic finance at <strong>INCEIF University</strong>, Kuala Lumpur &mdash; the global university of Islamic finance &mdash; '
  'with research on <strong>cryptocurrencies</strong> and the Shariah questions of digital assets. He brings industry experience across sectors, '
  'including work with <strong>Zakat Selangor</strong> on optimising its operations.')
@@ -2751,8 +2750,8 @@ def home():
   <div class="grid g2" style="margin-top:50px;align-items:start"><p class="lead reveal">We build digital assets, not temporary traffic. The companies that win own their systems: search visibility, data, pipeline and tools.</p>
   <p class="reveal">We pair brand and engineering craft with applied AI and deep systems integration, so what we build keeps working long after launch. European standards, modern strategy and fluency in the markets you sell to.</p></div></div></section>
 
-<section style="padding-top:0"><div class="wrap"><div class="sh"><h2 class="reveal" data-i18n="whatwebuild">What we build</h2><div class="eyebrow reveal"><span class="t"></span><span class="mono">(02) &mdash; Four pillars, 14 disciplines</span></div></div><div class="idx reveal">{idx}</div>
-  <div class="reveal" style="margin-top:24px"><a href="services.html" class="alink" data-i18n="services">All services <span class="ar">&rarr;</span></a></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sh"><h2 class="reveal" data-i18n="whatwebuild">What we build</h2><div class="eyebrow reveal"><span class="t"></span><span class="mono">(02) &mdash; Four pillars, 10 disciplines</span></div></div><div class="idx reveal">{idx}</div>
+  <div class="reveal" style="margin-top:24px"><a href="services.html" class="alink">All services <span class="ar">&rarr;</span></a></div></div></section>
 
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2 class="reveal">See the systems in motion</h2><div class="eyebrow reveal"><span class="t"></span><span class="mono">(02b) &mdash; Live &amp; animated</span></div></div>
   <div class="grid g2" style="gap:18px">{explain('dashboard','The kind of CRM dashboard we build for clients')}{explain('chat','An AI agent closing a complex export order')}</div>
@@ -2760,7 +2759,7 @@ def home():
 </div></section>
 
 <section><div class="wrap"><div class="sh"><h2 class="reveal" data-i18n="selwork">Selected work</h2><div class="wcar-head reveal"><span class="eyebrow"><span class="t"></span><span class="mono">(03) &mdash; 100+ projects</span></span><span class="wcar-nav"><button class="wcar-btn" data-dir="-1" type="button" aria-label="Previous">&larr;</button><button class="wcar-btn" data-dir="1" type="button" aria-label="Next">&rarr;</button></span></div></div><div class="wcar" id="workCar" style="scroll-snap-type:none;scroll-behavior:auto">{tiles}</div><script>addEventListener('load',function(){{setTimeout(function(){{var c=document.getElementById('workCar');if(c){{c.style.scrollSnapType='';c.style.scrollBehavior='';}}}},2500)}})</script>
-  <div class="reveal" style="margin-top:18px"><a href="work.html" class="alink" data-i18n="work">See all work <span class="ar">&rarr;</span></a></div></div></section>
+  <div class="reveal" style="margin-top:18px"><a href="work.html" class="alink">See all work <span class="ar">&rarr;</span></a></div></div></section>
 
 <section style="padding-top:0"><div class="wrap"><div class="stats stats3">
   <div class="stat reveal"><div class="n"><span class="count" data-to="100">100</span>+</div><div class="k">Projects delivered</div></div>
@@ -2811,7 +2810,7 @@ def services_overview():
   <div class="erow"><span class="x">02 &mdash; White-label</span><span class="nm">White-label delivery</span><span class="de">We build behind your agency's brand.</span></div>
   <div class="erow"><span class="x">03 &mdash; Referral</span><span class="nm">Referral partnership</span><span class="de">Earn a fee on every closed project.</span></div></div></div></section>
 '''+ladder()+cta()
-    return page("services.html","Services — Ummah Collective","14 services: AI agents, automation, CRM, web, apps, lead gen, SEO, branding, paid media, strategy.",body,aurora="services")
+    return page("services.html","Services — Ummah Collective","10 services: AI agents, automation, CRM, web, apps, lead gen, SEO, branding, paid media, strategy.",body,aurora="services")
 
 def about_page():
     TEAM=[("Attila von Barloewen","CEO &amp; Co-Founder","/assets/team-attila.jpg"),("Johan Iskandar","AI &amp; Agentic Specialist, Tech Lead","/assets/team-johan.jpg"),("MD. Safiqul Islam","Senior Front-End Developer","/assets/team-safik.jpg"),("Yusef Abu-Saiba","B2B Market Analyst &amp; Sales","/assets/team-yuseda.jpg"),("Saidah Sheikh Jaffar","Content &amp; Co-Founder","/assets/team-saidah.jpg"),("Zackry M. Fazillah","Sales Director","/assets/team-zackry.jpg"),("Ustadh Dr. Muhammad Lawal","Shariah Advisor &amp; Auditor",LAWAL_IMG)]
@@ -2867,6 +2866,7 @@ def founders_club():
            ("03","Show up","Online from anywhere, or in person in Kuala Lumpur."),
            ("04","Go deeper","Optional premium masterclasses and cohorts when you want more.")]
     stepcards="".join('<div class="card reveal"><div class="no">'+n+'</div><h3 style="margin-top:8px">'+t+'</h3><p>'+d+'</p></div>' for n,t,d in steps)
+    # Event block, not shown since 2026-12-25 (the last session was 11 Jul 2026). For a new date: edit it and put {es} back into body below.
     es='''
 <section id="event" class="ev-sec" style="padding-top:0"><div class="wrap"><div class="sh"><h2 class="reveal">Next event</h2><div class="eyebrow reveal"><span class="t"></span><span class="mono">Invite-only &middot; Members&rsquo; event</span></div></div>
   <div class="grid g2" style="gap:22px;align-items:start">
@@ -2900,7 +2900,6 @@ def founders_club():
         "The Ummah Collective Founders Club is a community of Muslim and values-aligned founders, operators and builders &mdash; meeting online and in person in Kuala Lumpur. Free to join; go deeper with premium masterclasses and cohorts.",h1key='clubh')+f'''
 <section style="padding-top:0"><div class="wrap"><div class="grid g2" style="align-items:start"><p class="lead reveal">A room of people building with the same intent &mdash; excellence and ethics, together. Less noise, more signal; real relationships and real momentum.</p>
   <p class="reveal">Whether you&rsquo;re pre-idea or scaling, you&rsquo;ll find peers, mentors and the conversations that move things forward &mdash; rooted in our values, open to the world.</p></div></div></section>
-{es}
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2 class="reveal">What&rsquo;s on</h2><div class="eyebrow reveal"><span class="t"></span><span class="mono">Online &amp; in Kuala Lumpur</span></div></div><div class="grid g2" style="gap:18px">{cards}</div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2 class="reveal">Coming up</h2><div class="eyebrow reveal"><span class="t"></span><span class="mono">Members hear first</span></div></div><div class="reveal">{uprows}</div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2 class="reveal">How it works</h2><div class="eyebrow reveal"><span class="t"></span><span class="mono">Free to join</span></div></div><div class="grid g2">{stepcards}</div></div></section>
@@ -2951,7 +2950,7 @@ x.onerror=x.ontimeout=function(){{done(false);}};x.timeout=20000;x.send(JSON.str
     <p class="contact-helper">Fastest: WhatsApp. Most thorough: the free audit.</p>
     <div class="eyebrow"><span class="t"></span><span class="mono">Direct</span></div>
     <p style="margin-bottom:18px"><a class="alink" href="booking.html?service=audit">Get your free audit <span class="ar">&rarr;</span></a></p>
-    <p style="margin-bottom:18px"><a class="alink" href="booking.html" data-i18n="book">Book a call</a></p>
+    <p style="margin-bottom:18px"><a class="alink" href="booking.html"><span data-i18n="book">Book a call</span> <span class="ar">&rarr;</span></a></p>
     <p style="margin-bottom:18px"><a class="alink" href="mailto:info@ummah-collective.com">info@ummah-collective.com <span class="ar">&rarr;</span></a></p>
     <p style="margin-bottom:18px"><a class="alink" href="{WA}">WhatsApp +60 11 3326 2709 <span class="ar">&rarr;</span></a></p>
     <div class="eyebrow" style="margin-top:18px"><span class="t"></span><span class="mono">Studio</span></div><p style="margin-bottom:10px"><a class="alink" href="https://www.google.com/maps?cid=5094825734493406137" target="_blank" rel="noopener">Oval Damansara, TTDI, 60000 Kuala Lumpur <span class="ar">&rarr;</span></a></p><p>Kuala Lumpur &middot; Berlin &middot; Borderless</p></div>
@@ -3126,7 +3125,7 @@ def noon_os_page():
 {ladder()}
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2 class="reveal">Custom systems, answered</h2><div class="eyebrow reveal"><span class="t"></span><span class="mono">FAQ</span></div></div><div class="faq">{faqs}</div></div></section>
 {risk_row()}
-<section style="padding-top:0"><div class="wrap"><p class="ready-line reveal">Prefer something ready-made? <a class="alink" href="https://noonos-site.vercel.app" target="_blank" rel="noopener">Noon OS, our own CRM for the halal economy, starts at &euro;19 a month.</a></p></div></section>
+<section style="padding-top:0"><div class="wrap"><p class="ready-line reveal">Prefer something ready-made? <a class="alink" href="https://www.noon-os.com" target="_blank" rel="noopener">Noon OS, our own CRM for the halal economy, starts at &euro;19 a month.</a></p></div></section>
 '''+cta()
     return page("noon-os.html","Custom CRM Development Malaysia: Systems You Own | Ummah Collective","Custom CRMs and internal systems built around how your team sells: your stages and fields, WhatsApp and email in one timeline, invoices connected. You own the code.",body,aurora="services",ld=_ld({"@context":"https://schema.org","@type":"Service","name":"Custom CRM & Business Systems","description":"Custom CRMs and internal systems built around a company's real sales process, with WhatsApp, email, invoices and reports connected. No per-seat licences; the client owns the code and data.","serviceType":"Custom CRM development","provider":{"@id":SITE+"/#org"},"areaServed":["MY","DE","AE","SA","SG"],"url":SITE+"/noon-os.html","inLanguage":"en"})+faq_ld(faq))
 
@@ -3149,8 +3148,7 @@ def launch_bundle_page():
   <div class="crumb reveal"><a href="index.html">Home</a> / Products / Launch Bundle</div>
   <div class="reveal bundle-solo">
     <div class="eyebrow" style="justify-content:flex-start;margin:12px 0 12px"><span class="t"></span><span class="mono">Exclusive &middot; Halal-industry businesses</span></div>
-    <div class="urgency"><span class="udot"></span>Only 4 onboarding slots left this month</div>
-    <h1 class="bundle-h1">Launch &mdash; or relaunch &mdash;<br><em>the right way.</em></h1>
+        <h1 class="bundle-h1">Launch &mdash; or relaunch &mdash;<br><em>the right way.</em></h1>
     <p class="bundle-lead">A complete, done-for-you launch, built exclusively for halal-industry brands: a premium website (new or redesigned), a content &amp; social system and a brand guide, plus <strong>6 months of Noon OS</strong> &mdash; delivered end-to-end by Ummah Collective. It&rsquo;s by application, and we only take on <strong>four new businesses a month</strong> so every launch gets our full attention.</p>
     <div class="bundle-meta">By application &middot; 4 slots / month &middot; 2&ndash;3 weeks to live</div>
     <div class="bundle-cta"><a href="booking.html?service=launch-bundle" class="btn btn-fill">Claim your slot &rarr;</a><a href="{WA}" class="btn btn-ghost" target="_blank" rel="noopener">WhatsApp us</a></div>
@@ -3164,7 +3162,7 @@ def launch_bundle_page():
   <div class="card reveal"><div class="no">Scale</div><h3 style="font-size:30px">100+</h3><p>projects delivered across SEA, EU &amp; MENA.</p></div>
   <div class="card reveal"><div class="no">Reach</div><h3 style="font-size:30px">60+</h3><p>clients worldwide trust the studio.</p></div>
   <div class="card reveal"><div class="no">Speed</div><h3 style="font-size:30px">2&ndash;3 wks</h3><p>from kickoff to a live launch.</p></div></div></div></section>
-<section style="padding-top:0"><div class="wrap" style="text-align:center"><div class="quote reveal" style="margin:0 auto">&ldquo;They built our entire ecosystem &mdash; brand, site, tracking and a flagship store. <em>Not a campaign. An asset.</em>&rdquo;</div><div class="quote-by reveal">ANAAKA &mdash; Halal Skincare &middot; Flagship @ TRX, KL</div></div></section>
+<section style="padding-top:0"><div class="wrap" style="text-align:center"><div class="anl reveal" style="margin:0 auto;text-align:center;border-top:0;padding-top:0"><div class="anl-k mono">The engagement, in one line</div><p class="anl-t">Brand, website, tracking and a flagship store at TRX, built as one asset over 16 months.</p><a href="project-anaaka.html" class="alink">ANAAKA case study <span class="ar">&rarr;</span></a></div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2 class="reveal">Questions</h2><div class="eyebrow reveal"><span class="t"></span><span class="mono">FAQ</span></div></div><div class="faq">{faqs}</div></div></section>
 '''+cta('Claim your<br><em>launch slot.</em>',legacy=True)
     return page("launch-bundle.html","Launch Bundle — Exclusive Launch for Halal-Industry Businesses | Ummah Collective","A done-for-you launch bundle for halal-industry businesses: premium website, content, social, brand guide and 6 months of Noon OS. By application only.",body,aurora="market",ld=faq_ld(faq))
@@ -3522,7 +3520,7 @@ def main():
     open(os.path.join(OUT,"site.webmanifest"),"w",encoding="utf-8").write(json.dumps({
         "name":"Ummah Collective","short_name":"UMMAH","description":"Applied-AI Studio — Software, Automation, Growth.",
         "start_url":"/","scope":"/","display":"standalone","orientation":"portrait",
-        "background_color":"#0B0F0E","theme_color":"#0B0F0E",
+        "background_color":"#040605","theme_color":"#040605",
         "icons":[{"src":"favicon-192.png","sizes":"192x192","type":"image/png"},
                  {"src":"icon-512.png","sizes":"512x512","type":"image/png"},
                  {"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},separators=(',',':')))
