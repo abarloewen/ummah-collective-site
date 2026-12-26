@@ -7,3 +7,4 @@ seo_overrides.json
 tools/
 __pycache__/
 content/
+README-DEPLOY.md
